@@ -5,365 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IPL 2027 Playing XI &amp; Impact Sub Simulator</title>
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Simulate IPL 2027 Playing XIs, Impact Player swaps, tactical specialities, and multi-format stats." />
+  <meta name="description" content="Simulate IPL 2027 Playing XIs, Impact Player swaps, tactical specialities, and multi-format stats across all 10 complete post-auction squads." />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #0f172a;
-      --surface-2: #162033;
-      --border: #24324a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f97316;
-      --bad: #ef4444;
+      --bg: #090d16; --surface: #0f172a; --surface-2: #162033;
+      --border: #24324a; --text: #f1f5f9; --muted: #94a3b8;
+      --accent: #f59e0b; --accent-2: #38bdf8; --ok: #22c55e; --warn: #f97316; --bad: #ef4444;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 0 16px 40px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .app-wrap {
-      max-width: 1360px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      margin: 3px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    select, input[type="search"], button {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.875rem;
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    button:hover {
-      background: var(--surface-2);
-      border-color: #3b4f70;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #090d16;
-      border-color: var(--accent);
-    }
-
-    button.primary:hover {
-      background: #fbbf24;
-    }
-
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.85rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.8rem;
-    }
-
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 16px 40px; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .app-wrap { max-width: 1360px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .brand-title { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { margin: 3px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input[type="search"], button { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.875rem; font-family: inherit; }
+    button { cursor: pointer; font-weight: 600; transition: background 0.15s ease, border-color 0.15s ease; }
+    button:hover { background: var(--surface-2); border-color: #3b4f70; }
+    button.primary { background: var(--accent); color: #090d16; border-color: var(--accent); }
+    button.primary:hover { background: #fbbf24; }
+    .status-strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 0.85rem; align-items: center; justify-content: space-between; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; font-size: 0.8rem; }
     .pill.ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
     .pill.warn { border-color: rgba(249, 115, 22, 0.5); color: #fdba74; }
     .pill.bad { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.1fr 1.25fr 0.95fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 1080px) {
-      .grid-main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .panel-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .filters input {
-      flex: 1 1 160px;
-    }
-
-    .player-list, .slot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 690px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .player-card, .slot-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-
-    .player-card[draggable="true"], .slot-row[draggable="true"] {
-      cursor: grab;
-    }
-
-    .drag-over {
-      outline: 2px dashed var(--accent);
-      background: rgba(245, 158, 11, 0.08) !important;
-    }
-
-    .p-main {
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .p-name-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .p-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .p-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--surface-2);
-      color: #cbd5e1;
-      border: 1px solid #334155;
-    }
-
-    .tag.os {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .tag.spec {
-      background: rgba(245, 158, 11, 0.12);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    .tag.c {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
-    }
-
-    .tag.wk {
-      background: rgba(168, 85, 247, 0.18);
-      color: #d8b4fe;
-      border-color: rgba(168, 85, 247, 0.45);
-    }
-
-    .slot-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      display: grid;
-      place-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .mini-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .mini-btns button {
-      padding: 4px 7px;
-      font-size: 0.75rem;
-      border-radius: 6px;
-    }
-
-    .impact-box {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 9px;
-      background: #0b1120;
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 660px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin: 12px 0;
-    }
-
-    .tabs button.active {
-      background: var(--accent);
-      color: #090d16;
-      border-color: var(--accent);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 8px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 7px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    textarea.export-box {
-      width: 100%;
-      min-height: 170px;
-      background: #0b1120;
-      color: #e2e8f0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      margin-top: 8px;
-    }
+    .grid-main { display: grid; grid-template-columns: 1.15fr 1.2fr 0.95fr; gap: 16px; align-items: start; }
+    @media (max-width: 1080px) { .grid-main { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .panel-title { margin: 0; font-size: 1rem; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .filters input { flex: 1 1 160px; }
+    .player-list, .slot-list { display: flex; flex-direction: column; gap: 7px; max-height: 700px; overflow-y: auto; padding-right: 2px; }
+    .player-card, .slot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #0b1120; border: 1px solid var(--border); border-radius: 9px; }
+    .player-card[draggable="true"], .slot-row[draggable="true"] { cursor: grab; }
+    .drag-over { outline: 2px dashed var(--accent); background: rgba(245, 158, 11, 0.08) !important; }
+    .p-main { min-width: 0; flex: 1; cursor: pointer; }
+    .p-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .p-name { font-weight: 700; font-size: 0.9rem; }
+    .p-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); color: #cbd5e1; border: 1px solid #334155; }
+    .tag.os { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .tag.spec { background: rgba(245, 158, 11, 0.12); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    .tag.c { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .tag.wk { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.45); }
+    .slot-num { width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .mini-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .mini-btns button { padding: 4px 7px; font-size: 0.75rem; border-radius: 6px; }
+    .impact-box { margin-top: 12px; padding: 10px; border-radius: 9px; background: #0b1120; border: 1px solid var(--border); font-size: 0.84rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .tabs { display: flex; gap: 6px; margin: 12px 0; }
+    .tabs button.active { background: var(--accent); color: #090d16; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.78rem; }
+    textarea.export-box { width: 100%; min-height: 170px; background: #0b1120; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -371,7 +70,7 @@
     <header>
       <div>
         <h1 class="brand-title">IPL 2027 Playing XI &amp; Impact Sub Simulator</h1>
-        <p class="brand-sub">Updated through Dec 16, 2026 Goa Auction • Drag &amp; drop lineups, tactical specialities &amp; multi-format stats</p>
+        <p class="brand-sub">Complete 248-player database • Final Dec 16, 2026 Goa Auction, Retentions &amp; Trades</p>
       </div>
       <div class="toolbar">
         <select id="teamSelect" aria-label="Select Franchise"></select>
@@ -385,14 +84,13 @@
     <div class="status-strip" id="ruleStrip"></div>
 
     <div class="grid-main">
-      <!-- Squad Roster -->
       <section class="panel" id="rosterDropZone" aria-label="Squad Roster">
         <div class="panel-head">
           <h2 class="panel-title" id="rosterTitle">Squad Roster</h2>
           <span class="pill" id="rosterCount">0 players</span>
         </div>
         <div class="filters">
-          <input type="search" id="searchInput" placeholder="Search player or speciality..." />
+          <input type="search" id="searchInput" placeholder="Search player, tag or speciality..." />
           <select id="roleFilter" aria-label="Filter by Role">
             <option value="ALL">All Roles</option>
             <option value="BAT">Batter</option>
@@ -415,7 +113,6 @@
         <div class="player-list" id="rosterList"></div>
       </section>
 
-      <!-- Starting Playing XI -->
       <section class="panel" aria-label="Starting Playing XI">
         <div class="panel-head">
           <h2 class="panel-title">Starting Playing XI (Slots 1–11)</h2>
@@ -424,17 +121,15 @@
         <div class="slot-list" id="xiSlots"></div>
       </section>
 
-      <!-- Impact Substitutes & Live Swap -->
       <section class="panel" aria-label="Impact Substitutes">
         <div class="panel-head">
           <h2 class="panel-title">Impact Subs (Up to 5)</h2>
           <span class="pill" id="subSummary">0/5 Nominees</span>
         </div>
         <div class="slot-list" id="subSlots"></div>
-
         <div class="impact-box">
           <strong>Live Impact Player Swap Tester</strong>
-          <p class="p-meta" style="margin:4px 0 8px;">Select a player to sub out from Starting XI and an Impact Sub to bring in (enforces max 4 overseas).</p>
+          <p class="p-meta" style="margin:4px 0 8px;">Select a player to sub out and an Impact Sub to bring in (enforces max 4 overseas).</p>
           <div style="display:flex;flex-direction:column;gap:6px;">
             <select id="subOutSelect" aria-label="Player Subbing Out"></select>
             <select id="subInSelect" aria-label="Impact Player Coming In"></select>
@@ -448,7 +143,6 @@
       </section>
     </div>
 
-    <!-- IPL 2027 Rules & Independent Disclaimer -->
     <section id="ipl27-rules-disclaimer" aria-labelledby="rules-heading" style="margin-top:24px;padding:18px;background:#0f172a;color:#e2e8f0;border:1px solid #24324a;border-radius:14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #24324a;padding-bottom:10px;margin-bottom:14px;">
         <div>
@@ -457,29 +151,26 @@
         </div>
         <span class="pill">2027 Cycle Reference</span>
       </div>
-
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:0.88rem;line-height:1.5;">
         <div style="background:#0b1120;padding:12px;border-radius:10px;border:1px solid #24324a;">
           <h3 style="margin:0 0 6px;font-size:0.94rem;color:#fbbf24;">1. Lineup &amp; 5 Impact Substitutes</h3>
-          <p style="margin:0;color:#cbd5e1;">Each team names a Playing XI plus up to <strong>5 substitute options</strong> after the toss and may make <strong>one</strong> Impact Player substitution per match (optional).</p>
+          <p style="margin:0;color:#cbd5e1;">Captains name a Playing XI plus up to <strong>5 substitute options</strong> after the toss and may make <strong>one</strong> Impact Player swap per match.</p>
         </div>
         <div style="background:#0b1120;padding:12px;border-radius:10px;border:1px solid #24324a;">
           <h3 style="margin:0 0 6px;font-size:0.94rem;color:#fbbf24;">2. Overseas Cap (Max 4 On Field)</h3>
-          <p style="margin:0;color:#cbd5e1;">At most <strong>4 overseas players</strong> may be on the field at any point. Starting with 4 overseas players means your Impact Player <strong>must be Indian</strong>.</p>
+          <p style="margin:0;color:#cbd5e1;">At most <strong>4 overseas players</strong> may be on the field at any time. Starting with 4 overseas players means your Impact Player <strong>must be Indian</strong>.</p>
         </div>
         <div style="background:#0b1120;padding:12px;border-radius:10px;border:1px solid #24324a;">
           <h3 style="margin:0 0 6px;font-size:0.94rem;color:#fbbf24;">3. Batting, Bowling &amp; Exit Rules</h3>
-          <p style="margin:0;color:#cbd5e1;">An incoming Impact Player can bat and bowl their full quota (up to 4 overs in an uninterrupted innings). At most <strong>11 batters</strong> can bat, and replaced players cannot return.</p>
+          <p style="margin:0;color:#cbd5e1;">An incoming Impact Player can bat and bowl their full quota (up to 4 overs). At most <strong>11 batters</strong> can bat, and replaced players cannot return.</p>
         </div>
       </div>
-
       <aside aria-label="Independent Disclaimer" style="margin-top:14px;padding:12px;border-radius:10px;background:#0b1120;border-left:4px solid #38bdf8;font-size:0.82rem;line-height:1.55;color:#94a3b8;">
-        <strong style="color:#e2e8f0;">Independent Fan Simulator Disclaimer:</strong> This application is an independent, unofficial cricket tactics and lineup simulator created for entertainment and discussion. It is <strong>not affiliated with, endorsed by, or connected to</strong> the Board of Control for Cricket in India (BCCI), the Indian Premier League (IPL), any participating franchise, or official broadcast/fantasy partners. Squad lists, auction entries, tactical specialities, and statistics are compiled for simulation purposes and may be updated as official rosters or playing conditions evolve.
+        <strong style="color:#e2e8f0;">Independent Fan Simulator Disclaimer:</strong> This application is an independent, unofficial cricket tactics and lineup simulator created for entertainment and discussion. It is <strong>not affiliated with, endorsed by, or connected to</strong> the BCCI, IPL, any franchise, or official broadcast/fantasy partners.
       </aside>
     </section>
   </div>
 
-  <!-- Player Multi-Format Stats Modal -->
   <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
     <div class="modal-card">
       <div class="panel-head">
@@ -498,7 +189,6 @@
     </div>
   </div>
 
-  <!-- Export Modal -->
   <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
     <div class="modal-card">
       <div class="panel-head">
@@ -516,7 +206,7 @@
   </div>
 
   <script>
-    const SHARE_SITE_URL = 'ipl27-simulator.pages.dev';
+    const SHARE_SITE_URL = 'your-app.pages.dev';
 
     const TEAMS = [
       { id: 'CSK', name: 'Chennai Super Kings', color: '#facc15' },
@@ -531,816 +221,118 @@
       { id: 'RR', name: 'Rajasthan Royals', color: '#ec4899' }
     ];
 
-    const PLAYERS_DB = [
-      // CSK
-      { id: 'csk_1', team: 'CSK', name: 'Ruturaj Gaikwad', role: 'BAT', overseas: false, tag: 'Retained', price: '₹18 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 78, r: 2812, avg: 41.9, sr: 137.4, w: 0, econ: '-' }, intl: { m: 29, r: 758, avg: 34.5, sr: 141.2, w: 0, econ: '-' }, dom: { m: 94, r: 3420, avg: 43.1, sr: 139.8, w: 0, econ: '-' } } },
-      { id: 'csk_2', team: 'CSK', name: 'Sanju Samson', role: 'WK', overseas: false, tag: 'Traded', price: '₹18 Cr', spec: 'Powerplay Enforcer', wk: true, stats: { ipl: { m: 168, r: 4419, avg: 30.6, sr: 139.0, w: 0, econ: '-' }, intl: { m: 42, r: 812, avg: 26.2, sr: 148.5, w: 0, econ: '-' }, dom: { m: 152, r: 3890, avg: 31.8, sr: 134.6, w: 0, econ: '-' } } },
-      { id: 'csk_3', team: 'CSK', name: 'Shivam Dube', role: 'AR', overseas: false, tag: 'Retained', price: '₹12 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 65, r: 1502, avg: 30.0, sr: 145.2, w: 7, econ: 9.8 }, intl: { m: 35, r: 531, avg: 29.5, sr: 140.1, w: 13, econ: 8.9 }, dom: { m: 118, r: 2410, avg: 28.4, sr: 138.0, w: 42, econ: 8.4 } } },
-      { id: 'csk_4', team: 'CSK', name: 'Kartik Sharma', role: 'WK', overseas: false, tag: 'Retained', price: '₹14.20 Cr', spec: 'Finisher / Boundary Hitter', wk: true, stats: { ipl: { m: 11, r: 295, avg: 32.8, sr: 136.6, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 34, r: 980, avg: 35.0, sr: 144.2, w: 0, econ: '-' } } },
-      { id: 'csk_5', team: 'CSK', name: 'Noor Ahmad', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹10 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 23, r: 18, avg: 6.0, sr: 72.0, w: 24, econ: 7.8 }, intl: { m: 48, r: 64, avg: 9.1, sr: 85.0, w: 62, econ: 7.1 }, dom: { m: 79, r: 112, avg: 10.4, sr: 90.0, w: 96, econ: 7.3 } } },
-      { id: 'csk_6', team: 'CSK', name: 'Avesh Khan', role: 'BOWL', overseas: false, tag: 'Auction ₹3.2 Cr', price: '₹3.2 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 75, r: 42, avg: 7.0, sr: 84.0, w: 91, econ: 8.7 }, intl: { m: 25, r: 19, avg: 6.3, sr: 79.0, w: 27, econ: 8.9 }, dom: { m: 112, r: 145, avg: 11.2, sr: 96.0, w: 148, econ: 8.1 } } },
-      { id: 'csk_7', team: 'CSK', name: 'Tushar Deshpande', role: 'BOWL', overseas: false, tag: 'Auction ₹3.2 Cr', price: '₹3.2 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 36, r: 21, avg: 5.2, sr: 68.0, w: 42, econ: 9.2 }, intl: { m: 5, r: 4, avg: '-', sr: '-', w: 5, econ: 10.1 }, dom: { m: 88, r: 118, avg: 9.8, sr: 88.0, w: 116, econ: 8.3 } } },
-      { id: 'csk_8', team: 'CSK', name: 'Samant Jakhar', role: 'AR', overseas: false, tag: 'Auction ₹5.2 Cr', price: '₹5.2 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 28, r: 412, avg: 24.2, sr: 132.4, w: 31, econ: 7.9 } } },
-      { id: 'csk_9', team: 'CSK', name: 'Nathan Smith', role: 'AR', overseas: true, tag: 'Auction ₹2 Cr', price: '₹2 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 19, r: 185, avg: 20.5, sr: 129.3, w: 22, econ: 8.2 }, dom: { m: 64, r: 790, avg: 22.6, sr: 131.0, w: 78, econ: 7.8 } } },
-      { id: 'csk_10', team: 'CSK', name: 'Dewald Brevis', role: 'BAT', overseas: true, tag: 'Retained', price: '₹2.2 Cr', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 10, r: 230, avg: 23.0, sr: 142.0, w: 1, econ: 9.5 }, intl: { m: 14, r: 312, avg: 24.0, sr: 146.8, w: 0, econ: '-' }, dom: { m: 82, r: 2015, avg: 27.6, sr: 149.1, w: 12, econ: 8.6 } } },
-      { id: 'csk_11', team: 'CSK', name: 'Rahul Chahar', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹5.20 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 79, r: 125, avg: 10.4, sr: 108.0, w: 75, econ: 7.7 }, intl: { m: 7, r: 8, avg: '-', sr: '-', w: 7, econ: 7.5 }, dom: { m: 104, r: 240, avg: 13.3, sr: 112.0, w: 119, econ: 7.4 } } },
-      { id: 'csk_12', team: 'CSK', name: 'Nitish Rana', role: 'BAT', overseas: false, tag: 'Auction ₹50 L', price: '₹50 L', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 107, r: 2636, avg: 28.3, sr: 135.2, w: 10, econ: 8.1 }, intl: { m: 3, r: 15, avg: 7.5, sr: 88.2, w: 0, econ: '-' }, dom: { m: 146, r: 3920, avg: 31.4, sr: 136.8, w: 19, econ: 7.9 } } },
-      { id: 'csk_13', team: 'CSK', name: 'Ayush Mhatre', role: 'BAT', overseas: false, tag: 'Retained', price: '₹30 L', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 7, r: 240, avg: 34.3, sr: 188.9, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 24, r: 890, avg: 38.7, sr: 152.3, w: 2, econ: 8.0 } } },
-      { id: 'csk_14', team: 'CSK', name: 'Anshul Kamboj', role: 'AR', overseas: false, tag: 'Retained', price: '₹3.40 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 14, r: 58, avg: '-', sr: '-', w: 21, econ: 8.6 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 61, r: 640, avg: 21.3, sr: 124.5, w: 94, econ: 7.5 } } },
-      { id: 'csk_15', team: 'CSK', name: 'Daksh Kamra', role: 'BAT', overseas: false, tag: 'Auction ₹30 L', price: '₹30 L', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 16, r: 430, avg: 28.6, sr: 128.4, w: 0, econ: '-' } } },
-
-      // MI
-      { id: 'mi_1', team: 'MI', name: 'Rohit Sharma', role: 'BAT', overseas: false, tag: 'Retained', price: '₹16.30 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 257, r: 6628, avg: 29.7, sr: 131.1, w: 15, econ: 7.9 }, intl: { m: 468, r: 19700, avg: 43.2, sr: 102.4, w: 24, econ: 6.4 }, dom: { m: 185, r: 5120, avg: 33.4, sr: 133.0, w: 18, econ: 7.6 } } },
-      { id: 'mi_2', team: 'MI', name: 'Suryakumar Yadav', role: 'BAT', overseas: false, tag: 'Retained', price: '₹16.35 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 150, r: 3594, avg: 32.4, sr: 145.3, w: 0, econ: '-' }, intl: { m: 118, r: 3180, avg: 38.8, sr: 167.2, w: 0, econ: '-' }, dom: { m: 174, r: 4680, avg: 35.1, sr: 148.6, w: 2, econ: 8.5 } } },
-      { id: 'mi_3', team: 'MI', name: 'Jasprit Bumrah', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹18 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 133, r: 69, avg: 7.7, sr: 75.0, w: 165, econ: 7.3 }, intl: { m: 214, r: 198, avg: 8.2, sr: 78.0, w: 442, econ: 4.9 }, dom: { m: 92, r: 105, avg: 9.5, sr: 82.0, w: 128, econ: 6.8 } } },
-      { id: 'mi_4', team: 'MI', name: 'Matheesha Pathirana', role: 'BOWL', overseas: true, tag: 'Auction ₹28 Cr', price: '₹28 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 20, r: 6, avg: '-', sr: '-', w: 34, econ: 8.0 }, intl: { m: 35, r: 24, avg: 6.0, sr: 74.0, w: 51, econ: 8.3 }, dom: { m: 68, r: 52, avg: 7.4, sr: 79.0, w: 95, econ: 7.9 } } },
-      { id: 'mi_5', team: 'MI', name: 'Arshdeep Singh', role: 'BOWL', overseas: false, tag: 'Traded', price: '₹18 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 66, r: 44, avg: 8.8, sr: 88.0, w: 76, econ: 8.9 }, intl: { m: 78, r: 39, avg: 7.8, sr: 82.0, w: 112, econ: 8.2 }, dom: { m: 108, r: 122, avg: 10.1, sr: 90.0, w: 145, econ: 7.8 } } },
-      { id: 'mi_6', team: 'MI', name: 'Tilak Varma', role: 'BAT', overseas: false, tag: 'Retained', price: '₹8 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 38, r: 1156, avg: 37.3, sr: 144.6, w: 0, econ: '-' }, intl: { m: 28, r: 742, avg: 43.6, sr: 155.1, w: 0, econ: '-' }, dom: { m: 76, r: 2340, avg: 39.0, sr: 142.8, w: 8, econ: 7.6 } } },
-      { id: 'mi_7', team: 'MI', name: 'Ryan Rickelton', role: 'WK', overseas: true, tag: 'Retained', price: '₹1 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 12, r: 388, avg: 32.3, sr: 151.6, w: 0, econ: '-' }, intl: { m: 32, r: 1120, avg: 35.0, sr: 138.4, w: 0, econ: '-' }, dom: { m: 94, r: 2890, avg: 34.4, sr: 141.2, w: 0, econ: '-' } } },
-      { id: 'mi_8', team: 'MI', name: 'Mitchell Santner', role: 'AR', overseas: true, tag: 'Retained', price: '₹2 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 18, r: 86, avg: 17.2, sr: 116.2, w: 16, econ: 7.2 }, intl: { m: 215, r: 2450, avg: 23.8, sr: 104.5, w: 254, econ: 5.8 }, dom: { m: 135, r: 1820, avg: 24.5, sr: 118.0, w: 158, econ: 6.9 } } },
-      { id: 'mi_9', team: 'MI', name: 'Naman Dhir', role: 'AR', overseas: false, tag: 'Retained', price: '₹5.25 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 19, r: 392, avg: 26.1, sr: 156.8, w: 4, econ: 8.8 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 58, r: 1290, avg: 28.6, sr: 147.2, w: 19, econ: 8.1 } } },
-      { id: 'mi_10', team: 'MI', name: 'Shardul Thakur', role: 'AR', overseas: false, tag: 'Retained', price: '₹2 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 95, r: 307, avg: 12.3, sr: 122.8, w: 94, econ: 9.1 }, intl: { m: 124, r: 1290, avg: 18.4, sr: 112.0, w: 158, econ: 6.7 }, dom: { m: 162, r: 2140, avg: 21.8, sr: 125.4, w: 246, econ: 7.6 } } },
-      { id: 'mi_11', team: 'MI', name: 'Rahul Kumar', role: 'BAT', overseas: false, tag: 'Auction ₹30 L', price: '₹30 L', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 21, r: 540, avg: 28.4, sr: 131.0, w: 0, econ: '-' } } },
-
-      // RCB
-      { id: 'rcb_1', team: 'RCB', name: 'Virat Kohli', role: 'BAT', overseas: false, tag: 'Retained', price: '₹21 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 252, r: 8004, avg: 38.7, sr: 131.9, w: 4, econ: 8.8 }, intl: { m: 543, r: 27134, avg: 52.8, sr: 94.2, w: 9, econ: 6.2 }, dom: { m: 168, r: 5690, avg: 41.2, sr: 135.4, w: 6, econ: 7.9 } } },
-      { id: 'rcb_2', team: 'RCB', name: 'Rajat Patidar', role: 'BAT', overseas: false, tag: 'Retained', price: '₹11 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 27, r: 799, avg: 34.7, sr: 158.8, w: 0, econ: '-' }, intl: { m: 4, r: 63, avg: 10.5, sr: 105.0, w: 0, econ: '-' }, dom: { m: 118, r: 3840, avg: 38.4, sr: 146.1, w: 0, econ: '-' } } },
-      { id: 'rcb_3', team: 'RCB', name: 'Josh Hazlewood', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹12.50 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 35, r: 12, avg: '-', sr: '-', w: 45, econ: 8.0 }, intl: { m: 188, r: 210, avg: 9.5, sr: 74.0, w: 412, econ: 5.1 }, dom: { m: 114, r: 168, avg: 11.2, sr: 80.0, w: 186, econ: 7.3 } } },
-      { id: 'rcb_4', team: 'RCB', name: 'Phil Salt', role: 'WK', overseas: true, tag: 'Retained', price: '₹11.50 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 21, r: 648, avg: 34.1, sr: 175.6, w: 0, econ: '-' }, intl: { m: 72, r: 1980, avg: 31.4, sr: 161.2, w: 0, econ: '-' }, dom: { m: 142, r: 4120, avg: 30.8, sr: 152.0, w: 0, econ: '-' } } },
-      { id: 'rcb_5', team: 'RCB', name: 'Jitesh Sharma', role: 'WK', overseas: false, tag: 'Retained', price: '₹11 Cr', spec: 'Finisher / Boundary Hitter', wk: true, stats: { ipl: { m: 40, r: 730, avg: 23.5, sr: 150.5, w: 0, econ: '-' }, intl: { m: 9, r: 100, avg: 14.3, sr: 147.1, w: 0, econ: '-' }, dom: { m: 115, r: 2560, avg: 27.5, sr: 144.8, w: 0, econ: '-' } } },
-      { id: 'rcb_6', team: 'RCB', name: 'Bhuvneshwar Kumar', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹10.75 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 176, r: 248, avg: 10.3, sr: 94.0, w: 181, econ: 7.5 }, intl: { m: 230, r: 552, avg: 13.8, sr: 98.0, w: 294, econ: 5.5 }, dom: { m: 154, r: 810, avg: 16.2, sr: 105.0, w: 218, econ: 7.1 } } },
-      { id: 'rcb_7', team: 'RCB', name: 'Krunal Pandya', role: 'AR', overseas: false, tag: 'Retained', price: '₹5.75 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 127, r: 1647, avg: 22.2, sr: 132.4, w: 76, econ: 7.3 }, intl: { m: 24, r: 254, avg: 23.1, sr: 128.9, w: 20, econ: 7.6 }, dom: { m: 165, r: 3210, avg: 26.8, sr: 134.5, w: 124, econ: 7.1 } } },
-      { id: 'rcb_8', team: 'RCB', name: 'Tom Curran', role: 'AR', overseas: true, tag: 'Auction ₹2 Cr', price: '₹2 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 13, r: 127, avg: 21.1, sr: 133.6, w: 13, econ: 9.8 }, intl: { m: 48, r: 495, avg: 19.8, sr: 126.4, w: 54, econ: 8.9 }, dom: { m: 156, r: 1840, avg: 22.1, sr: 131.2, w: 182, econ: 8.6 } } },
-      { id: 'rcb_9', team: 'RCB', name: 'Shahrukh Khan', role: 'BAT', overseas: false, tag: 'Auction ₹1.6 Cr', price: '₹1.6 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 40, r: 532, avg: 20.4, sr: 136.4, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 118, r: 2180, avg: 25.6, sr: 141.5, w: 4, econ: 8.2 } } },
-      { id: 'rcb_10', team: 'RCB', name: 'Suyash Sharma', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹2.60 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 14, r: 2, avg: '-', sr: '-', w: 11, econ: 8.4 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 48, r: 24, avg: '-', sr: '-', w: 59, econ: 7.6 } } },
-      { id: 'rcb_11', team: 'RCB', name: 'Yash Dayal', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹5 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 28, r: 8, avg: '-', sr: '-', w: 28, econ: 9.1 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 68, r: 62, avg: '-', sr: '-', w: 84, econ: 8.0 } } },
-
-      // KKR
-      { id: 'kkr_1', team: 'KKR', name: 'Cameron Green', role: 'AR', overseas: true, tag: 'Retained', price: '₹25.20 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 29, r: 707, avg: 35.3, sr: 152.7, w: 16, econ: 8.9 }, intl: { m: 82, r: 1940, avg: 31.2, sr: 134.8, w: 74, econ: 6.4 }, dom: { m: 108, r: 3120, avg: 37.6, sr: 138.2, w: 96, econ: 7.5 } } },
-      { id: 'kkr_2', team: 'KKR', name: 'Ben Stokes', role: 'AR', overseas: true, tag: 'Auction ₹14 Cr', price: '₹14 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 45, r: 935, avg: 25.8, sr: 128.0, w: 28, econ: 8.5 }, intl: { m: 236, r: 10450, avg: 36.8, sr: 92.4, w: 312, econ: 5.2 }, dom: { m: 164, r: 4890, avg: 34.1, sr: 124.6, w: 175, econ: 7.8 } } },
-      { id: 'kkr_3', team: 'KKR', name: 'Rinku Singh', role: 'BAT', overseas: false, tag: 'Retained', price: '₹13 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 45, r: 893, avg: 30.8, sr: 143.3, w: 0, econ: '-' }, intl: { m: 32, r: 550, avg: 42.3, sr: 161.8, w: 0, econ: '-' }, dom: { m: 112, r: 2840, avg: 36.8, sr: 141.0, w: 0, econ: '-' } } },
-      { id: 'kkr_4', team: 'KKR', name: 'Varun Chakaravarthy', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹12 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 71, r: 24, avg: '-', sr: '-', w: 83, econ: 7.6 }, intl: { m: 18, r: 4, avg: '-', sr: '-', w: 28, econ: 7.0 }, dom: { m: 96, r: 58, avg: '-', sr: '-', w: 121, econ: 7.2 } } },
-      { id: 'kkr_5', team: 'KKR', name: 'Sunil Narine', role: 'AR', overseas: true, tag: 'Retained', price: '₹12 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 177, r: 1534, avg: 16.5, sr: 166.4, w: 180, econ: 6.7 }, intl: { m: 167, r: 1120, avg: 14.2, sr: 122.0, w: 212, econ: 5.4 }, dom: { m: 340, r: 3480, avg: 17.8, sr: 148.5, w: 388, econ: 6.4 } } },
-      { id: 'kkr_6', team: 'KKR', name: 'Dan Lawrence', role: 'AR', overseas: true, tag: 'Auction ₹9 Cr', price: '₹9 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 24, r: 810, avg: 28.9, sr: 118.4, w: 14, econ: 7.4 }, dom: { m: 158, r: 4420, avg: 31.2, sr: 129.6, w: 68, econ: 7.7 } } },
-      { id: 'kkr_7', team: 'KKR', name: 'Nehal Wadhera', role: 'BAT', overseas: false, tag: 'Auction ₹6 Cr', price: '₹6 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 20, r: 350, avg: 23.3, sr: 136.7, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 54, r: 1280, avg: 29.1, sr: 138.4, w: 0, econ: '-' } } },
-      { id: 'kkr_8', team: 'KKR', name: 'Harshit Rana', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 21, r: 22, avg: '-', sr: '-', w: 25, econ: 9.0 }, intl: { m: 6, r: 8, avg: '-', sr: '-', w: 7, econ: 8.6 }, dom: { m: 58, r: 140, avg: '-', sr: '-', w: 79, econ: 8.1 } } },
-      { id: 'kkr_9', team: 'KKR', name: 'Finn Allen', role: 'WK', overseas: true, tag: 'Retained', price: '₹2 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 65, r: 1680, avg: 26.2, sr: 163.4, w: 0, econ: '-' }, dom: { m: 132, r: 3690, avg: 28.4, sr: 158.9, w: 0, econ: '-' } } },
-      { id: 'kkr_10', team: 'KKR', name: 'Angkrish Raghuvanshi', role: 'BAT', overseas: false, tag: 'Retained', price: '₹3 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 10, r: 163, avg: 23.3, sr: 155.2, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 42, r: 1120, avg: 31.1, sr: 136.5, w: 0, econ: '-' } } },
-      { id: 'kkr_11', team: 'KKR', name: 'Vaibhav Arora', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹1.80 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 15, r: 6, avg: '-', sr: '-', w: 16, econ: 9.2 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 74, r: 95, avg: '-', sr: '-', w: 98, econ: 8.0 } } },
-
-      // SRH
-      { id: 'srh_1', team: 'SRH', name: 'Heinrich Klaasen', role: 'WK', overseas: true, tag: 'Retained', price: '₹23 Cr', spec: 'Finisher / Boundary Hitter', wk: true, stats: { ipl: { m: 35, r: 925, avg: 38.5, sr: 171.2, w: 0, econ: '-' }, intl: { m: 124, r: 3420, avg: 38.0, sr: 136.5, w: 0, econ: '-' }, dom: { m: 185, r: 4680, avg: 34.2, sr: 144.8, w: 0, econ: '-' } } },
-      { id: 'srh_2', team: 'SRH', name: 'Pat Cummins', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹18 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 58, r: 379, avg: 17.2, sr: 141.4, w: 63, econ: 8.5 }, intl: { m: 224, r: 1840, avg: 18.2, sr: 88.0, w: 488, econ: 4.9 }, dom: { m: 112, r: 890, avg: 19.3, sr: 115.0, w: 176, econ: 7.4 } } },
-      { id: 'srh_3', team: 'SRH', name: 'Abhishek Sharma', role: 'AR', overseas: false, tag: 'Retained', price: '₹14 Cr', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 63, r: 1377, avg: 25.5, sr: 155.4, w: 9, econ: 9.1 }, intl: { m: 18, r: 312, avg: 20.8, sr: 171.4, w: 3, econ: 8.4 }, dom: { m: 114, r: 2980, avg: 28.9, sr: 148.2, w: 38, econ: 7.8 } } },
-      { id: 'srh_4', team: 'SRH', name: 'Ishan Kishan', role: 'WK', overseas: false, tag: 'Retained', price: '₹11.25 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 105, r: 2644, avg: 28.4, sr: 135.8, w: 0, econ: '-' }, intl: { m: 62, r: 1640, avg: 31.5, sr: 118.4, w: 0, econ: '-' }, dom: { m: 138, r: 3920, avg: 32.1, sr: 132.6, w: 0, econ: '-' } } },
-      { id: 'srh_5', team: 'SRH', name: 'Nitish Kumar Reddy', role: 'AR', overseas: false, tag: 'Retained', price: '₹6 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 15, r: 303, avg: 33.7, sr: 142.9, w: 5, econ: 8.2 }, intl: { m: 6, r: 215, avg: 53.8, sr: 112.0, w: 6, econ: 5.8 }, dom: { m: 46, r: 1180, avg: 31.0, sr: 134.2, w: 34, econ: 7.9 } } },
-      { id: 'srh_6', team: 'SRH', name: 'Bailapudi Yeswanth', role: 'BOWL', overseas: false, tag: 'Auction ₹15.25 Cr', price: '₹15.25 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 22, r: 48, avg: '-', sr: '-', w: 33, econ: 7.6 } } },
-      { id: 'srh_7', team: 'SRH', name: 'Khaleel Ahmed', role: 'BOWL', overseas: false, tag: 'Traded', price: '₹4.80 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 57, r: 14, avg: '-', sr: '-', w: 74, econ: 8.7 }, intl: { m: 19, r: 4, avg: '-', sr: '-', w: 18, econ: 8.4 }, dom: { m: 98, r: 82, avg: '-', sr: '-', w: 126, econ: 7.9 } } },
-      { id: 'srh_8', team: 'SRH', name: 'T Natarajan', role: 'BOWL', overseas: false, tag: 'Traded', price: '₹10.75 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 61, r: 8, avg: '-', sr: '-', w: 67, econ: 8.8 }, intl: { m: 8, r: 2, avg: '-', sr: '-', w: 13, econ: 7.6 }, dom: { m: 84, r: 46, avg: '-', sr: '-', w: 102, econ: 8.1 } } },
-      { id: 'srh_9', team: 'SRH', name: 'Shai Hope', role: 'WK', overseas: true, tag: 'Auction ₹3.8 Cr', price: '₹3.8 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 9, r: 183, avg: 22.8, sr: 135.5, w: 0, econ: '-' }, intl: { m: 198, r: 6890, avg: 44.2, sr: 86.4, w: 0, econ: '-' }, dom: { m: 164, r: 5120, avg: 38.6, sr: 112.0, w: 0, econ: '-' } } },
-      { id: 'srh_10', team: 'SRH', name: 'Harsh Dubey', role: 'AR', overseas: false, tag: 'Retained', price: '₹30 L', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 4, r: 25, avg: '-', sr: '-', w: 5, econ: 8.1 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 52, r: 890, avg: 26.8, sr: 124.0, w: 88, econ: 7.1 } } },
-      { id: 'srh_11', team: 'SRH', name: 'Shimron Hetmyer', role: 'BAT', overseas: true, tag: 'Auction ₹2 Cr', price: '₹2 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 72, r: 1279, avg: 31.2, sr: 153.4, w: 0, econ: '-' }, intl: { m: 126, r: 2580, avg: 27.4, sr: 124.5, w: 0, econ: '-' }, dom: { m: 198, r: 4320, avg: 28.9, sr: 141.2, w: 0, econ: '-' } } },
-
-      // DC
-      { id: 'dc_1', team: 'DC', name: 'Rishabh Pant', role: 'WK', overseas: false, tag: 'Traded', price: '₹27 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 112, r: 3284, avg: 35.3, sr: 148.9, w: 0, econ: '-' }, intl: { m: 124, r: 4480, avg: 38.2, sr: 114.6, w: 0, econ: '-' }, dom: { m: 128, r: 3940, avg: 36.8, sr: 138.2, w: 0, econ: '-' } } },
-      { id: 'dc_2', team: 'DC', name: 'Axar Patel', role: 'AR', overseas: false, tag: 'Retained', price: '₹16.50 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 150, r: 1653, avg: 21.8, sr: 131.0, w: 123, econ: 7.2 }, intl: { m: 138, r: 1980, avg: 26.4, sr: 118.2, w: 142, econ: 5.8 }, dom: { m: 174, r: 2890, avg: 27.2, sr: 129.4, w: 198, econ: 6.9 } } },
-      { id: 'dc_3', team: 'DC', name: 'KL Rahul', role: 'WK', overseas: false, tag: 'Retained', price: '₹14 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 132, r: 4683, avg: 45.5, sr: 134.6, w: 0, econ: '-' }, intl: { m: 194, r: 8420, avg: 43.8, sr: 94.5, w: 0, econ: '-' }, dom: { m: 162, r: 5890, avg: 44.2, sr: 135.8, w: 0, econ: '-' } } },
-      { id: 'dc_4', team: 'DC', name: 'Sonny Baker', role: 'BOWL', overseas: true, tag: 'Auction ₹24 Cr', price: '₹24 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 3, r: 0, avg: '-', sr: '-', w: 4, econ: 8.6 }, dom: { m: 54, r: 64, avg: '-', sr: '-', w: 76, econ: 8.1 } } },
-      { id: 'dc_5', team: 'DC', name: 'Tristan Stubbs', role: 'BAT', overseas: true, tag: 'Retained', price: '₹10 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 18, r: 415, avg: 34.6, sr: 171.5, w: 2, econ: 8.9 }, intl: { m: 54, r: 1420, avg: 32.8, sr: 134.2, w: 4, econ: 8.2 }, dom: { m: 112, r: 2890, avg: 33.4, sr: 144.6, w: 12, econ: 8.0 } } },
-      { id: 'dc_6', team: 'DC', name: 'Mitchell Starc', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹11.75 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 41, r: 98, avg: 9.8, sr: 102.0, w: 51, econ: 8.4 }, intl: { m: 248, r: 1640, avg: 14.2, sr: 96.0, w: 632, econ: 5.1 }, dom: { m: 134, r: 980, avg: 15.6, sr: 108.0, w: 248, econ: 7.4 } } },
-      { id: 'dc_7', team: 'DC', name: 'Paul Walter', role: 'AR', overseas: true, tag: 'Auction ₹5.2 Cr', price: '₹5.2 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 148, r: 2340, avg: 24.6, sr: 142.8, w: 118, econ: 8.4 } } },
-      { id: 'dc_8', team: 'DC', name: 'Mukesh Kumar', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹8 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 20, r: 11, avg: '-', sr: '-', w: 24, econ: 9.4 }, intl: { m: 12, r: 14, avg: '-', sr: '-', w: 14, econ: 8.2 }, dom: { m: 94, r: 112, avg: '-', sr: '-', w: 146, econ: 7.5 } } },
-      { id: 'dc_9', team: 'DC', name: 'Ashutosh Sharma', role: 'BAT', overseas: false, tag: 'Retained', price: '₹3.80 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 11, r: 189, avg: 27.0, sr: 167.2, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 42, r: 940, avg: 30.3, sr: 151.4, w: 0, econ: '-' } } },
-      { id: 'dc_10', team: 'DC', name: 'Vipraj Nigam', role: 'AR', overseas: false, tag: 'Retained', price: '₹50 L', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 6, r: 82, avg: 20.5, sr: 146.4, w: 7, econ: 8.5 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 28, r: 410, avg: 22.7, sr: 139.0, w: 32, econ: 7.7 } } },
-      { id: 'dc_11', team: 'DC', name: 'Prithvi Shaw', role: 'BAT', overseas: false, tag: 'Retained', price: '₹75 L', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 79, r: 1892, avg: 23.9, sr: 147.5, w: 0, econ: '-' }, intl: { m: 12, r: 528, avg: 31.0, sr: 108.4, w: 0, econ: '-' }, dom: { m: 146, r: 4680, avg: 34.8, sr: 142.1, w: 0, econ: '-' } } },
-
-      // LSG
-      { id: 'lsg_1', team: 'LSG', name: 'Nicholas Pooran', role: 'WK', overseas: true, tag: 'Retained', price: '₹21 Cr', spec: 'Finisher / Boundary Hitter', wk: true, stats: { ipl: { m: 76, r: 1769, avg: 31.6, sr: 162.4, w: 0, econ: '-' }, intl: { m: 168, r: 4120, avg: 29.8, sr: 136.2, w: 0, econ: '-' }, dom: { m: 284, r: 5890, avg: 28.4, sr: 148.6, w: 0, econ: '-' } } },
-      { id: 'lsg_2', team: 'LSG', name: 'Siddharth Joon', role: 'WK', overseas: false, tag: 'Auction ₹19.75 Cr', price: '₹19.75 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 19, r: 612, avg: 36.0, sr: 138.4, w: 0, econ: '-' } } },
-      { id: 'lsg_3', team: 'LSG', name: 'Kuldeep Yadav', role: 'BOWL', overseas: false, tag: 'Traded', price: '₹13.25 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 84, r: 92, avg: 8.3, sr: 74.0, w: 91, econ: 7.7 }, intl: { m: 168, r: 340, avg: 11.3, sr: 82.0, w: 284, econ: 5.1 }, dom: { m: 134, r: 290, avg: 12.6, sr: 88.0, w: 196, econ: 6.9 } } },
-      { id: 'lsg_4', team: 'LSG', name: 'Mayank Yadav', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹11 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 4, r: 0, avg: '-', sr: '-', w: 7, econ: 6.9 }, intl: { m: 3, r: 0, avg: '-', sr: '-', w: 4, econ: 7.2 }, dom: { m: 24, r: 16, avg: '-', sr: '-', w: 36, econ: 7.4 } } },
-      { id: 'lsg_5', team: 'LSG', name: 'Sam Curran', role: 'AR', overseas: true, tag: 'Traded', price: '₹2.40 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 59, r: 883, avg: 23.2, sr: 138.8, w: 58, econ: 9.2 }, intl: { m: 104, r: 1740, avg: 24.8, sr: 118.4, w: 122, econ: 6.1 }, dom: { m: 168, r: 2890, avg: 25.4, sr: 134.2, w: 184, econ: 8.1 } } },
-      { id: 'lsg_6', team: 'LSG', name: 'Uday Saharan', role: 'BAT', overseas: false, tag: 'Auction ₹6.4 Cr', price: '₹6.4 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 32, r: 1040, avg: 36.2, sr: 124.8, w: 4, econ: 7.8 } } },
-      { id: 'lsg_7', team: 'LSG', name: 'Deepak Chahar', role: 'BOWL', overseas: false, tag: 'Auction ₹4 Cr', price: '₹4 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 81, r: 125, avg: 13.8, sr: 134.4, w: 77, econ: 7.9 }, intl: { m: 38, r: 254, avg: 18.1, sr: 114.2, w: 51, econ: 6.4 }, dom: { m: 118, r: 540, avg: 16.8, sr: 122.0, w: 148, econ: 7.3 } } },
-      { id: 'lsg_8', team: 'LSG', name: 'Ayush Badoni', role: 'BAT', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 42, r: 634, avg: 23.5, sr: 132.9, w: 2, econ: 8.4 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 78, r: 1690, avg: 28.6, sr: 134.5, w: 9, econ: 7.9 } } },
-      { id: 'lsg_9', team: 'LSG', name: 'Spencer Johnson', role: 'BOWL', overseas: true, tag: 'Auction ₹2 Cr', price: '₹2 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 7, r: 4, avg: '-', sr: '-', w: 6, econ: 9.4 }, intl: { m: 18, r: 12, avg: '-', sr: '-', w: 22, econ: 8.3 }, dom: { m: 72, r: 68, avg: '-', sr: '-', w: 88, econ: 7.8 } } },
-      { id: 'lsg_10', team: 'LSG', name: 'Mohsin Khan', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 24, r: 22, avg: '-', sr: '-', w: 27, econ: 7.8 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 64, r: 74, avg: '-', sr: '-', w: 89, econ: 7.2 } } },
-      { id: 'lsg_11', team: 'LSG', name: 'Aiden Markram', role: 'BAT', overseas: true, tag: 'Retained', price: '₹2 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 44, r: 995, avg: 27.6, sr: 132.1, w: 2, econ: 8.6 }, intl: { m: 154, r: 4890, avg: 34.6, sr: 104.2, w: 24, econ: 6.2 }, dom: { m: 168, r: 4920, avg: 35.8, sr: 128.4, w: 32, econ: 7.5 } } },
-
-      // GT
-      { id: 'gt_1', team: 'GT', name: 'Rashid Khan', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹18 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 121, r: 522, avg: 15.8, sr: 156.7, w: 149, econ: 6.8 }, intl: { m: 204, r: 1540, avg: 17.8, sr: 128.0, w: 396, econ: 5.4 }, dom: { m: 286, r: 2180, avg: 18.4, sr: 136.0, w: 462, econ: 6.4 } } },
-      { id: 'gt_2', team: 'GT', name: 'Shubman Gill', role: 'BAT', overseas: false, tag: 'Retained', price: '₹16.50 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 103, r: 3216, avg: 37.8, sr: 139.2, w: 0, econ: '-' }, intl: { m: 148, r: 6420, avg: 45.2, sr: 94.8, w: 0, econ: '-' }, dom: { m: 134, r: 4890, avg: 43.6, sr: 136.4, w: 0, econ: '-' } } },
-      { id: 'gt_3', team: 'GT', name: 'Sai Sudharsan', role: 'BAT', overseas: false, tag: 'Retained', price: '₹8.50 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 25, r: 1034, avg: 47.0, sr: 141.6, w: 0, econ: '-' }, intl: { m: 6, r: 164, avg: 32.8, sr: 108.0, w: 0, econ: '-' }, dom: { m: 78, r: 2940, avg: 42.6, sr: 134.8, w: 0, econ: '-' } } },
-      { id: 'gt_4', team: 'GT', name: 'Jos Buttler', role: 'WK', overseas: true, tag: 'Retained', price: '₹15.75 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 107, r: 3582, avg: 37.7, sr: 147.5, w: 0, econ: '-' }, intl: { m: 324, r: 8940, avg: 38.4, sr: 124.6, w: 0, econ: '-' }, dom: { m: 248, r: 6780, avg: 35.2, sr: 144.2, w: 0, econ: '-' } } },
-      { id: 'gt_5', team: 'GT', name: 'Kagiso Rabada', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹10.75 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 80, r: 186, avg: 12.4, sr: 104.0, w: 117, econ: 8.5 }, intl: { m: 218, r: 1120, avg: 11.2, sr: 88.0, w: 548, econ: 4.8 }, dom: { m: 134, r: 780, avg: 13.4, sr: 96.0, w: 236, econ: 7.4 } } },
-      { id: 'gt_6', team: 'GT', name: 'Mohammed Siraj', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹12.25 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 93, r: 107, avg: 9.7, sr: 89.0, w: 93, econ: 8.6 }, intl: { m: 112, r: 240, avg: 9.2, sr: 82.0, w: 194, econ: 5.5 }, dom: { m: 142, r: 310, avg: 11.4, sr: 90.0, w: 228, econ: 7.5 } } },
-      { id: 'gt_7', team: 'GT', name: 'Harshal Patel', role: 'AR', overseas: false, tag: 'Traded', price: '₹8 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 105, r: 294, avg: 12.8, sr: 128.0, w: 135, econ: 8.6 }, intl: { m: 25, r: 53, avg: 13.2, sr: 112.0, w: 29, econ: 9.2 }, dom: { m: 168, r: 940, avg: 16.8, sr: 124.5, w: 214, econ: 7.7 } } },
-      { id: 'gt_8', team: 'GT', name: 'Washington Sundar', role: 'AR', overseas: false, tag: 'Retained', price: '₹3.20 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 60, r: 378, avg: 16.4, sr: 125.1, w: 37, econ: 7.6 }, intl: { m: 78, r: 1120, avg: 24.8, sr: 102.0, w: 88, econ: 5.4 }, dom: { m: 124, r: 1980, avg: 26.4, sr: 122.6, w: 118, econ: 6.8 } } },
-      { id: 'gt_9', team: 'GT', name: 'Anrich Nortje', role: 'BOWL', overseas: true, tag: 'Auction ₹3.2 Cr', price: '₹3.2 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 46, r: 34, avg: 6.8, sr: 75.0, w: 60, econ: 8.9 }, intl: { m: 94, r: 210, avg: 8.4, sr: 78.0, w: 158, econ: 5.8 }, dom: { m: 112, r: 180, avg: 9.2, sr: 84.0, w: 154, econ: 7.9 } } },
-      { id: 'gt_10', team: 'GT', name: 'Shahrukh Khan', role: 'BAT', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 40, r: 532, avg: 20.4, sr: 136.4, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 118, r: 2180, avg: 25.6, sr: 141.5, w: 4, econ: 8.2 } } },
-      { id: 'gt_11', team: 'GT', name: 'Glenn Phillips', role: 'AR', overseas: true, tag: 'Retained', price: '₹2 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 8, r: 65, avg: 13.0, sr: 132.6, w: 2, econ: 7.4 }, intl: { m: 146, r: 3420, avg: 31.2, sr: 128.4, w: 26, econ: 7.8 }, dom: { m: 214, r: 4890, avg: 32.4, sr: 139.6, w: 44, econ: 7.6 } } },
-
-      // PBKS
-      { id: 'pbks_1', team: 'PBKS', name: 'Shreyas Iyer', role: 'BAT', overseas: false, tag: 'Retained', price: '₹26.75 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 115, r: 3127, avg: 32.2, sr: 127.5, w: 0, econ: '-' }, intl: { m: 138, r: 4890, avg: 41.8, sr: 98.4, w: 0, econ: '-' }, dom: { m: 168, r: 5840, avg: 39.2, sr: 131.6, w: 0, econ: '-' } } },
-      { id: 'pbks_2', team: 'PBKS', name: 'Hardik Pandya', role: 'AR', overseas: false, tag: 'Traded', price: '₹16.35 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 137, r: 2525, avg: 29.3, sr: 146.4, w: 64, econ: 8.8 }, intl: { m: 196, r: 3890, avg: 31.4, sr: 134.8, w: 198, econ: 7.6 }, dom: { m: 148, r: 2840, avg: 31.8, sr: 142.0, w: 126, econ: 7.9 } } },
-      { id: 'pbks_3', team: 'PBKS', name: 'Yuzvendra Chahal', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹18 Cr', spec: 'Spin Choker', wk: false, stats: { ipl: { m: 160, r: 37, avg: '-', sr: '-', w: 205, econ: 7.8 }, intl: { m: 152, r: 124, avg: '-', sr: '-', w: 217, econ: 6.9 }, dom: { m: 174, r: 190, avg: '-', sr: '-', w: 248, econ: 7.3 } } },
-      { id: 'pbks_4', team: 'PBKS', name: 'Prabhsimran Singh', role: 'WK', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Hyper-Aggressive Opener', wk: true, stats: { ipl: { m: 34, r: 756, avg: 22.9, sr: 146.8, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 82, r: 2140, avg: 27.4, sr: 141.2, w: 0, econ: '-' } } },
-      { id: 'pbks_5', team: 'PBKS', name: 'Trent Boult', role: 'BOWL', overseas: true, tag: 'Auction ₹5.2 Cr', price: '₹5.2 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 104, r: 78, avg: 7.8, sr: 94.0, w: 121, econ: 8.3 }, intl: { m: 242, r: 940, avg: 11.4, sr: 92.0, w: 574, econ: 5.1 }, dom: { m: 134, r: 620, avg: 12.8, sr: 98.0, w: 228, econ: 7.6 } } },
-      { id: 'pbks_6', team: 'PBKS', name: 'Marco Jansen', role: 'AR', overseas: true, tag: 'Retained', price: '₹7 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 21, r: 74, avg: 14.8, sr: 125.4, w: 20, econ: 8.8 }, intl: { m: 84, r: 1120, avg: 21.4, sr: 102.0, w: 132, econ: 5.4 }, dom: { m: 92, r: 1240, avg: 22.8, sr: 118.0, w: 146, econ: 7.5 } } },
-      { id: 'pbks_7', team: 'PBKS', name: 'Akash Deep', role: 'BOWL', overseas: false, tag: 'Auction ₹3.2 Cr', price: '₹3.2 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 8, r: 19, avg: '-', sr: '-', w: 8, econ: 10.2 }, intl: { m: 10, r: 42, avg: '-', sr: '-', w: 18, econ: 4.2 }, dom: { m: 78, r: 195, avg: '-', sr: '-', w: 124, econ: 7.4 } } },
-      { id: 'pbks_8', team: 'PBKS', name: 'Shashank Singh', role: 'BAT', overseas: false, tag: 'Retained', price: '₹5.50 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 24, r: 454, avg: 37.8, sr: 160.4, w: 1, econ: 8.5 }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 94, r: 1890, avg: 31.5, sr: 142.8, w: 14, econ: 8.0 } } },
-      { id: 'pbks_9', team: 'PBKS', name: 'Marcus Stoinis', role: 'AR', overseas: true, tag: 'Retained', price: '₹11 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 96, r: 1866, avg: 28.7, sr: 142.3, w: 45, econ: 9.5 }, intl: { m: 152, r: 2680, avg: 28.4, sr: 132.6, w: 88, econ: 8.4 }, dom: { m: 198, r: 4210, avg: 30.2, sr: 138.4, w: 112, econ: 8.2 } } },
-      { id: 'pbks_10', team: 'PBKS', name: 'Priyansh Arya', role: 'BAT', overseas: false, tag: 'Retained', price: '₹3.80 Cr', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 14, r: 475, avg: 33.9, sr: 179.2, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 42, r: 1290, avg: 34.0, sr: 162.4, w: 0, econ: '-' } } },
-      { id: 'pbks_11', team: 'PBKS', name: 'Josh Inglis', role: 'WK', overseas: true, tag: 'Retained', price: '₹2.60 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 12, r: 290, avg: 29.0, sr: 148.0, w: 0, econ: '-' }, intl: { m: 78, r: 1840, avg: 29.2, sr: 138.4, w: 0, econ: '-' }, dom: { m: 164, r: 4320, avg: 31.8, sr: 144.6, w: 0, econ: '-' } } },
-
-      // RR
-      { id: 'rr_1', team: 'RR', name: 'Yashasvi Jaiswal', role: 'BAT', overseas: false, tag: 'Retained', price: '₹18 Cr', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 53, r: 1607, avg: 32.1, sr: 150.6, w: 0, econ: '-' }, intl: { m: 68, r: 2840, avg: 44.3, sr: 112.4, w: 0, econ: '-' }, dom: { m: 112, r: 3940, avg: 38.6, sr: 142.8, w: 2, econ: 7.8 } } },
-      { id: 'rr_2', team: 'RR', name: 'Dhruv Jurel', role: 'WK', overseas: false, tag: 'Retained', price: '₹14 Cr', spec: 'Middle-Overs Stabilizer', wk: true, stats: { ipl: { m: 27, r: 347, avg: 26.7, sr: 147.2, w: 0, econ: '-' }, intl: { m: 14, r: 420, avg: 38.2, sr: 96.0, w: 0, econ: '-' }, dom: { m: 64, r: 1680, avg: 34.2, sr: 134.5, w: 0, econ: '-' } } },
-      { id: 'rr_3', team: 'RR', name: 'Riyan Parag', role: 'AR', overseas: false, tag: 'Retained', price: '₹14 Cr', spec: 'Middle-Overs Stabilizer', wk: false, stats: { ipl: { m: 70, r: 1173, avg: 24.4, sr: 138.9, w: 7, econ: 8.9 }, intl: { m: 12, r: 185, avg: 23.1, sr: 142.3, w: 6, econ: 8.1 }, dom: { m: 132, r: 2980, avg: 31.4, sr: 138.6, w: 54, econ: 7.6 } } },
-      { id: 'rr_4', team: 'RR', name: 'Nahid Rana', role: 'BOWL', overseas: true, tag: 'Auction ₹15 Cr', price: '₹15 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 18, r: 12, avg: '-', sr: '-', w: 28, econ: 6.2 }, dom: { m: 42, r: 38, avg: '-', sr: '-', w: 68, econ: 7.4 } } },
-      { id: 'rr_5', team: 'RR', name: 'Jofra Archer', role: 'BOWL', overseas: true, tag: 'Retained', price: '₹12.50 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 47, r: 221, avg: 15.8, sr: 154.5, w: 57, econ: 7.9 }, intl: { m: 112, r: 540, avg: 14.2, sr: 104.0, w: 178, econ: 5.8 }, dom: { m: 134, r: 680, avg: 15.4, sr: 112.0, w: 196, econ: 7.5 } } },
-      { id: 'rr_6', team: 'RR', name: 'Mohammed Shami', role: 'BOWL', overseas: false, tag: 'Traded', price: '₹10 Cr', spec: 'Powerplay Enforcer', wk: false, stats: { ipl: { m: 110, r: 77, avg: 7.0, sr: 96.0, w: 127, econ: 8.4 }, intl: { m: 198, r: 780, avg: 11.8, sr: 94.0, w: 458, econ: 5.3 }, dom: { m: 156, r: 690, avg: 13.2, sr: 102.0, w: 274, econ: 7.2 } } },
-      { id: 'rr_7', team: 'RR', name: 'James Coles', role: 'AR', overseas: true, tag: 'Auction ₹7.2 Cr', price: '₹7.2 Cr', spec: 'Spin All-Rounder', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 4, r: 85, avg: 28.3, sr: 132.8, w: 2, econ: 7.8 }, dom: { m: 68, r: 1540, avg: 29.6, sr: 136.4, w: 42, econ: 7.5 } } },
-      { id: 'rr_8', team: 'RR', name: 'Vaibhav Sooryavanshi', role: 'BAT', overseas: false, tag: 'Retained', price: '₹1.10 Cr', spec: 'Hyper-Aggressive Opener', wk: false, stats: { ipl: { m: 14, r: 776, avg: 55.4, sr: 184.7, w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 28, r: 1280, avg: 49.2, sr: 168.4, w: 0, econ: '-' } } },
-      { id: 'rr_9', team: 'RR', name: 'Shimron Hetmyer', role: 'BAT', overseas: true, tag: 'Retained', price: '₹11 Cr', spec: 'Finisher / Boundary Hitter', wk: false, stats: { ipl: { m: 72, r: 1279, avg: 31.2, sr: 153.4, w: 0, econ: '-' }, intl: { m: 126, r: 2580, avg: 27.4, sr: 124.5, w: 0, econ: '-' }, dom: { m: 198, r: 4320, avg: 28.9, sr: 141.2, w: 0, econ: '-' } } },
-      { id: 'rr_10', team: 'RR', name: 'Vikalp Tiwari', role: 'AR', overseas: false, tag: 'Auction ₹2.6 Cr', price: '₹2.6 Cr', spec: 'Seam All-Rounder', wk: false, stats: { ipl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, intl: { m: 0, r: 0, avg: '-', sr: '-', w: 0, econ: '-' }, dom: { m: 15, r: 280, avg: 23.3, sr: 134.0, w: 18, econ: 7.9 } } },
-      { id: 'rr_11', team: 'RR', name: 'Sandeep Sharma', role: 'BOWL', overseas: false, tag: 'Retained', price: '₹4 Cr', spec: 'Death-Over Specialist', wk: false, stats: { ipl: { m: 127, r: 58, avg: 7.2, sr: 82.0, w: 137, econ: 7.9 }, intl: { m: 2, r: 0, avg: '-', sr: '-', w: 1, econ: 9.0 }, dom: { m: 168, r: 140, avg: 9.3, sr: 88.0, w: 204, econ: 7.4 } } }
-    ];
-
-    const state = {
-      teamId: 'CSK',
-      xi: Array(11).fill(null),
-      subs: Array(5).fill(null),
-      captainId: null,
-      wkId: null,
-      activeSwap: null, // { outId, inId }
-      selectedPlayerId: null,
-      activeStatTab: 'ipl',
-      search: '',
-      roleFilter: 'ALL',
-      specFilter: 'ALL',
-      dragPayload: null // { source: 'roster' | 'xi' | 'sub', index?: number, playerId: string }
-    };
-
-    function getTeamPlayers(teamId) {
-      return PLAYERS_DB.filter((p) => p.team === teamId);
-    }
-
-    function getPlayerById(id) {
-      return PLAYERS_DB.find((p) => p.id === id) || null;
-    }
-
-    function autoSelectBestXi(teamId) {
-      const pool = getTeamPlayers(teamId);
-      const chosen = [];
-      let osCount = 0;
-
-      for (const p of pool) {
-        if (chosen.length >= 11) break;
-        if (p.overseas && osCount >= 4) continue;
-        chosen.push(p.id);
-        if (p.overseas) osCount++;
-      }
-
-      const remaining = pool
-        .map((p) => p.id)
-        .filter((id) => !chosen.includes(id))
-        .slice(0, 5);
-
-      state.xi = Array.from({ length: 11 }, (_, i) => chosen[i] || null);
-      state.subs = Array.from({ length: 5 }, (_, i) => remaining[i] || null);
-      state.activeSwap = null;
-
-      const firstPlayer = getPlayerById(state.xi[0]);
-      state.captainId = firstPlayer ? firstPlayer.id : null;
-
-      const wkCandidate = state.xi
-        .map(getPlayerById)
-        .find((p) => p && (p.wk || p.role === 'WK'));
-      state.wkId = wkCandidate ? wkCandidate.id : state.captainId;
-    }
-
-    function getEffectiveLineup() {
-      const xiPlayers = state.xi.map(getPlayerById).filter(Boolean);
-      if (!state.activeSwap) return xiPlayers;
-      return xiPlayers.map((p) =>
-        p.id === state.activeSwap.outId ? getPlayerById(state.activeSwap.inId) || p : p
-      );
-    }
-
-    function renderTeamSelect() {
-      const sel = document.getElementById('teamSelect');
-      sel.innerHTML = TEAMS.map(
-        (t) => `<option value="${t.id}" ${t.id === state.teamId ? 'selected' : ''}>${t.id} — ${t.name}</option>`
-      ).join('');
-    }
-
-    function renderRuleStrip() {
-      const effective = getEffectiveLineup();
-      const osCount = effective.filter((p) => p.overseas).length;
-      const bowlCount = effective.filter((p) => p.role === 'BOWL' || p.role === 'AR').length;
-      const hasWk = effective.some((p) => p.wk || p.role === 'WK' || p.id === state.wkId);
-
-      const osClass = osCount > 4 ? 'bad' : osCount === 4 ? 'warn' : 'ok';
-      const bowlClass = bowlCount >= 5 ? 'ok' : 'warn';
-      const wkClass = hasWk ? 'ok' : 'warn';
-
-      document.getElementById('ruleStrip').innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <span class="pill ${osClass}">Overseas: ${osCount}/4</span>
-          <span class="pill ${bowlClass}">Bowling Options: ${bowlCount}</span>
-          <span class="pill ${wkClass}">Wicketkeeper: ${hasWk ? 'Yes' : 'Check'}</span>
-          <span class="pill">Impact Swap: ${state.activeSwap ? 'Active' : 'Unused'}</span>
-        </div>
-        <span class="p-meta">Click any player name to view IPL / International / Domestic stats</span>
-      `;
-    }
-
-    function renderRoster() {
-      const team = TEAMS.find((t) => t.id === state.teamId);
-      document.getElementById('rosterTitle').textContent = `${team.id} Squad Roster`;
-
-      const assignedIds = new Set([...state.xi.filter(Boolean), ...state.subs.filter(Boolean)]);
-      const allTeamPlayers = getTeamPlayers(state.teamId);
-      document.getElementById('rosterCount').textContent = `${allTeamPlayers.length} players`;
-
-      const filtered = allTeamPlayers.filter((p) => {
-        if (state.roleFilter !== 'ALL' && p.role !== state.roleFilter) return false;
-        if (state.specFilter !== 'ALL' && p.spec !== state.specFilter) return false;
-        if (state.search.trim()) {
-          const q = state.search.toLowerCase();
-          return (
-            p.name.toLowerCase().includes(q) ||
-            p.spec.toLowerCase().includes(q) ||
-            p.role.toLowerCase().includes(q)
-          );
-        }
-        return true;
-      });
-
-      const listEl = document.getElementById('rosterList');
-      listEl.innerHTML = filtered
-        .map((p) => {
-          const isAssigned = assignedIds.has(p.id);
-          return `
-            <div class="player-card" draggable="true" data-drag-source="roster" data-player-id="${p.id}">
-              <div class="p-main" data-open-stats="${p.id}">
-                <div class="p-name-row">
-                  <span class="p-name">${p.name}</span>
-                  <span class="tag">${p.role}</span>
-                  ${p.overseas ? '<span class="tag os">OS</span>' : ''}
-                  <span class="tag spec">${p.spec}</span>
-                </div>
-                <div class="p-meta">${p.tag} • ${p.price}${isAssigned ? ' • In Lineup/Subs' : ''}</div>
-              </div>
-              <div class="mini-btns">
-                <button type="button" data-quick-xi="${p.id}" title="Add to Playing XI">+XI</button>
-                <button type="button" data-quick-sub="${p.id}" title="Add to Impact Subs">+Sub</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      attachDragHandlers();
-    }
-
-    function renderXiSlots() {
-      const count = state.xi.filter(Boolean).length;
-      document.getElementById('xiSummary').textContent = `${count}/11 Selected`;
-
-      const el = document.getElementById('xiSlots');
-      el.innerHTML = state.xi
-        .map((playerId, idx) => {
-          const p = getPlayerById(playerId);
-          if (!p) {
-            return `
-              <div class="slot-row" data-drop-target="xi" data-slot-index="${idx}">
-                <span class="slot-num">${idx + 1}</span>
-                <span class="p-meta" style="flex:1;">Drop player here for Slot #${idx + 1}</span>
-              </div>
-            `;
-          }
-          const isC = state.captainId === p.id;
-          const isWk = state.wkId === p.id;
-          return `
-            <div class="slot-row" draggable="true" data-drag-source="xi" data-slot-index="${idx}" data-player-id="${p.id}" data-drop-target="xi">
-              <span class="slot-num">${idx + 1}</span>
-              <div class="p-main" data-open-stats="${p.id}">
-                <div class="p-name-row">
-                  <span class="p-name">${p.name}</span>
-                  <span class="tag">${p.role}</span>
-                  ${p.overseas ? '<span class="tag os">OS</span>' : ''}
-                  ${isC ? '<span class="tag c">C</span>' : ''}
-                  ${isWk ? '<span class="tag wk">WK</span>' : ''}
-                  <span class="tag spec">${p.spec}</span>
-                </div>
-              </div>
-              <div class="mini-btns">
-                <button type="button" data-set-c="${p.id}" title="Set Captain">C</button>
-                <button type="button" data-set-wk="${p.id}" title="Set Wicketkeeper">WK</button>
-                <button type="button" data-move-xi="${idx}" data-dir="-1" title="Move Up">↑</button>
-                <button type="button" data-move-xi="${idx}" data-dir="1" title="Move Down">↓</button>
-                <button type="button" data-remove-xi="${idx}" title="Remove">×</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      attachDragHandlers();
-    }
-
-    function renderSubSlots() {
-      const count = state.subs.filter(Boolean).length;
-      document.getElementById('subSummary').textContent = `${count}/5 Nominees`;
-
-      const el = document.getElementById('subSlots');
-      el.innerHTML = state.subs
-        .map((playerId, idx) => {
-          const p = getPlayerById(playerId);
-          if (!p) {
-            return `
-              <div class="slot-row" data-drop-target="sub" data-slot-index="${idx}">
-                <span class="slot-num">S${idx + 1}</span>
-                <span class="p-meta" style="flex:1;">Drop Impact Sub #${idx + 1}</span>
-              </div>
-            `;
-          }
-          return `
-            <div class="slot-row" draggable="true" data-drag-source="sub" data-slot-index="${idx}" data-player-id="${p.id}" data-drop-target="sub">
-              <span class="slot-num">S${idx + 1}</span>
-              <div class="p-main" data-open-stats="${p.id}">
-                <div class="p-name-row">
-                  <span class="p-name">${p.name}</span>
-                  <span class="tag">${p.role}</span>
-                  ${p.overseas ? '<span class="tag os">OS</span>' : ''}
-                  <span class="tag spec">${p.spec}</span>
-                </div>
-              </div>
-              <div class="mini-btns">
-                <button type="button" data-remove-sub="${idx}" title="Remove Sub">×</button>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      renderSwapControls();
-      attachDragHandlers();
-    }
-
-    function renderSwapControls() {
-      const outSel = document.getElementById('subOutSelect');
-      const inSel = document.getElementById('subInSelect');
-      const xiPlayers = state.xi.map(getPlayerById).filter(Boolean);
-      const subPlayers = state.subs.map(getPlayerById).filter(Boolean);
-
-      outSel.innerHTML =
-        `<option value="">Select XI player subbing out...</option>` +
-        xiPlayers
-          .map((p) => `<option value="${p.id}">${p.name} (${p.role}${p.overseas ? ', OS' : ''})</option>`)
-          .join('');
-
-      inSel.innerHTML =
-        `<option value="">Select Impact Sub coming in...</option>` +
-        subPlayers
-          .map((p) => `<option value="${p.id}">${p.name} (${p.role}${p.overseas ? ', OS' : ''})</option>`)
-          .join('');
-    }
-
-    function placePlayerIntoXi(playerId, targetSlot) {
-      const existingXiIdx = state.xi.indexOf(playerId);
-      const existingSubIdx = state.subs.indexOf(playerId);
-      if (existingSubIdx !== -1) state.subs[existingSubIdx] = null;
-
-      if (existingXiIdx !== -1 && targetSlot !== undefined) {
-        const temp = state.xi[targetSlot];
-        state.xi[targetSlot] = playerId;
-        state.xi[existingXiIdx] = temp;
-      } else {
-        if (existingXiIdx !== -1) state.xi[existingXiIdx] = null;
-        const slot = targetSlot !== undefined ? targetSlot : state.xi.findIndex((x) => !x);
-        if (slot !== -1) state.xi[slot] = playerId;
-      }
-    }
-
-    function placePlayerIntoSub(playerId, targetSlot) {
-      const existingXiIdx = state.xi.indexOf(playerId);
-      if (existingXiIdx !== -1) state.xi[existingXiIdx] = null;
-
-      const existingSubIdx = state.subs.indexOf(playerId);
-      if (existingSubIdx !== -1 && targetSlot !== undefined) {
-        const temp = state.subs[targetSlot];
-        state.subs[targetSlot] = playerId;
-        state.subs[existingSubIdx] = temp;
-      } else {
-        if (existingSubIdx !== -1) state.subs[existingSubIdx] = null;
-        const slot = targetSlot !== undefined ? targetSlot : state.subs.findIndex((x) => !x);
-        if (slot !== -1) state.subs[slot] = playerId;
-      }
-    }
-
-    function attachDragHandlers() {
-      document.querySelectorAll('[draggable="true"]').forEach((el) => {
-        el.addEventListener('dragstart', (e) => {
-          state.dragPayload = {
-            source: el.dataset.dragSource,
-            slotIndex: Number(el.dataset.slotIndex),
-            playerId: el.dataset.playerId
-          };
-          e.dataTransfer.effectAllowed = 'move';
-        });
-      });
-
-      document.querySelectorAll('[data-drop-target]').forEach((target) => {
-        target.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          target.classList.add('drag-over');
-        });
-        target.addEventListener('dragleave', () => target.classList.remove('drag-over'));
-        target.addEventListener('drop', (e) => {
-          e.preventDefault();
-          target.classList.remove('drag-over');
-          if (!state.dragPayload) return;
-
-          const dropType = target.dataset.dropTarget;
-          const slotIdx = Number(target.dataset.slotIndex);
-          if (dropType === 'xi') {
-            placePlayerIntoXi(state.dragPayload.playerId, slotIdx);
-          } else if (dropType === 'sub') {
-            placePlayerIntoSub(state.dragPayload.playerId, slotIdx);
-          }
-          state.dragPayload = null;
-          renderAll();
-        });
-      });
-
-      const rosterZone = document.getElementById('rosterDropZone');
-      rosterZone.addEventListener('dragover', (e) => e.preventDefault());
-      rosterZone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        if (!state.dragPayload) return;
-        const { source, slotIndex } = state.dragPayload;
-        if (source === 'xi' && !Number.isNaN(slotIndex)) state.xi[slotIndex] = null;
-        if (source === 'sub' && !Number.isNaN(slotIndex)) state.subs[slotIndex] = null;
-        state.dragPayload = null;
-        renderAll();
-      });
-    }
-
-    function openStatsModal(playerId) {
-      const p = getPlayerById(playerId);
-      if (!p) return;
-      state.selectedPlayerId = playerId;
-      state.activeStatTab = 'ipl';
-
-      document.getElementById('statsModalTitle').textContent = p.name;
-      document.getElementById('statsModalMeta').textContent =
-        `${p.team} • ${p.role} • ${p.overseas ? 'Overseas' : 'Indian'} • ${p.spec} • ${p.tag} (${p.price})`;
-
-      renderStatsTabContent();
-      document.querySelectorAll('[data-stat-tab]').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.statTab === 'ipl');
-      });
-      document.getElementById('statsModal').classList.add('open');
-    }
-
-    function renderStatsTabContent() {
-      const p = getPlayerById(state.selectedPlayerId);
-      if (!p) return;
-      const s = p.stats[state.activeStatTab];
-      document.getElementById('statsTabContent').innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Matches</th>
-              <th>Runs</th>
-              <th>Bat Avg</th>
-              <th>Strike Rate</th>
-              <th>Wickets</th>
-              <th>Economy</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>${s.m}</td>
-              <td>${s.r}</td>
-              <td>${s.avg}</td>
-              <td>${s.sr}</td>
-              <td>${s.w}</td>
-              <td>${s.econ}</td>
-            </tr>
-          </tbody>
-        </table>
-      `;
-    }
-
-    function buildFormattedText() {
-      const team = TEAMS.find((t) => t.id === state.teamId);
-      const lines = [`${team.name} (${team.id}) — IPL 2027 Playing XI`, ''];
-      state.xi.forEach((id, i) => {
-        const p = getPlayerById(id);
-        if (!p) {
-          lines.push(`${i + 1}. [Empty Slot]`);
-          return;
-        }
-        const badges = [
-          p.overseas ? 'OS' : null,
-          state.captainId === p.id ? 'C' : null,
-          state.wkId === p.id ? 'WK' : null
-        ]
-          .filter(Boolean)
-          .join('/');
-        lines.push(`${i + 1}. ${p.name}${badges ? ` (${badges})` : ''} — ${p.role} | ${p.spec}`);
-      });
-
-      const subList = state.subs.map(getPlayerById).filter(Boolean);
-      if (subList.length) {
-        lines.push('', 'Impact Sub Nominees:');
-        subList.forEach((p) => lines.push(`• ${p.name} (${p.role}${p.overseas ? ', OS' : ''}) — ${p.spec}`));
-      }
-      return lines.join('\n');
-    }
-
-    function drawShareFooter(ctx, width, height) {
-      const barHeight = 44;
-      const y = height - barHeight;
-      ctx.fillStyle = '#090d16';
-      ctx.fillRect(0, y, width, barHeight);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 14px system-ui, -apple-system, sans-serif';
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'left';
-      ctx.fillText('IPL 2027 Playing XI & Impact Player Simulator • Independent Fan Tool', 24, y + barHeight / 2);
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '700 14px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText(SHARE_SITE_URL, width - 24, y + barHeight / 2);
-    }
-
-    function exportAsPicture() {
-      const width = 1200;
-      const height = 780;
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-
-      const team = TEAMS.find((t) => t.id === state.teamId);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.fillStyle = team.color;
-      ctx.fillRect(0, 0, width, 8);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '800 28px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${team.name} — IPL 2027 Playing XI`, 32, 52);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 15px system-ui, -apple-system, sans-serif';
-      ctx.fillText('Generated with IPL 2027 Impact Player Simulator', 32, 78);
-
-      state.xi.forEach((id, idx) => {
-        const p = getPlayerById(id);
-        const y = 112 + idx * 54;
-        ctx.fillStyle = '#162033';
-        ctx.fillRect(32, y, 740, 46);
-
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '700 15px system-ui, -apple-system, sans-serif';
-        ctx.fillText(`${idx + 1}.`, 48, y + 28);
-
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '700 16px system-ui, -apple-system, sans-serif';
-        const label = p
-          ? `${p.name} ${state.captainId === p.id ? '(C)' : ''} ${state.wkId === p.id ? '(WK)' : ''} ${p.overseas ? '[OS]' : ''}`
-          : 'Open Slot';
-        ctx.fillText(label, 80, y + 28);
-
-        if (p) {
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 13px system-ui, -apple-system, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(`${p.role} • ${p.spec}`, 756, y + 28);
-          ctx.textAlign = 'left';
-        }
-      });
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 18px system-ui, -apple-system, sans-serif';
-      ctx.fillText('Impact Substitutes', 804, 130);
-
-      state.subs.forEach((id, idx) => {
-        const p = getPlayerById(id);
-        const y = 150 + idx * 62;
-        ctx.fillStyle = '#162033';
-        ctx.fillRect(804, y, 364, 52);
-
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '700 15px system-ui, -apple-system, sans-serif';
-        ctx.fillText(p ? `S${idx + 1}. ${p.name}` : `S${idx + 1}. Empty`, 820, y + 22);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 12px system-ui, -apple-system, sans-serif';
-        ctx.fillText(p ? `${p.role}${p.overseas ? ' • Overseas' : ''} • ${p.spec}` : 'Available sub slot', 820, y + 41);
-      });
-
-      drawShareFooter(ctx, width, height);
-
-      const link = document.createElement('a');
-      link.download = `${state.teamId}_IPL2027_PlayingXI.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    }
-
-    function downloadFile(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function renderAll() {
-      renderTeamSelect();
-      renderRuleStrip();
-      renderRoster();
-      renderXiSlots();
-      renderSubSlots();
-      document.getElementById('exportTextPreview').value = buildFormattedText();
-    }
-
-    document.addEventListener('click', (e) => {
-      const target = e.target;
-
-      if (target.dataset.openStats) {
-        openStatsModal(target.dataset.openStats);
-      } else if (target.dataset.quickXi) {
-        placePlayerIntoXi(target.dataset.quickXi);
-        renderAll();
-      } else if (target.dataset.quickSub) {
-        placePlayerIntoSub(target.dataset.quickSub);
-        renderAll();
-      } else if (target.dataset.setC) {
-        state.captainId = target.dataset.setC;
-        renderAll();
-      } else if (target.dataset.setWk) {
-        state.wkId = target.dataset.setWk;
-        renderAll();
-      } else if (target.dataset.moveXi !== undefined) {
-        const idx = Number(target.dataset.moveXi);
-        const dir = Number(target.dataset.dir);
-        const swapIdx = idx + dir;
-        if (swapIdx >= 0 && swapIdx < 11) {
-          const temp = state.xi[idx];
-          state.xi[idx] = state.xi[swapIdx];
-          state.xi[swapIdx] = temp;
-          renderAll();
-        }
-      } else if (target.dataset.removeXi !== undefined) {
-        state.xi[Number(target.dataset.removeXi)] = null;
-        renderAll();
-      } else if (target.dataset.removeSub !== undefined) {
-        state.subs[Number(target.dataset.removeSub)] = null;
-        renderAll();
-      } else if (target.dataset.statTab) {
-        state.activeStatTab = target.dataset.statTab;
-        document.querySelectorAll('[data-stat-tab]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.statTab === state.activeStatTab);
-        });
-        renderStatsTabContent();
-      }
-    });
-
-    document.getElementById('teamSelect').addEventListener('change', (e) => {
-      state.teamId = e.target.value;
-      autoSelectBestXi(state.teamId);
-      renderAll();
-    });
-
-    document.getElementById('autoBestBtn').addEventListener('click', () => {
-      autoSelectBestXi(state.teamId);
-      renderAll();
-    });
-
-    document.getElementById('clearXiBtn').addEventListener('click', () => {
-      state.xi = Array(11).fill(null);
-      state.subs = Array(5).fill(null);
-      state.activeSwap = null;
-      renderAll();
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderRoster();
-    });
-
-    document.getElementById('roleFilter').addEventListener('change', (e) => {
-      state.roleFilter = e.target.value;
-      renderRoster();
-    });
-
-    document.getElementById('specFilter').addEventListener('change', (e) => {
-      state.specFilter = e.target.value;
-      renderRoster();
-    });
-
-    document.getElementById('applySubBtn').addEventListener('click', () => {
-      const outId = document.getElementById('subOutSelect').value;
-      const inId = document.getElementById('subInSelect').value;
-      const feedback = document.getElementById('swapFeedback');
-      if (!outId || !inId) {
-        feedback.textContent = 'Select both an outgoing XI player and an incoming Impact Sub.';
-        return;
-      }
-
-      const outPlayer = getPlayerById(outId);
-      const inPlayer = getPlayerById(inId);
-      const currentOs = state.xi.map(getPlayerById).filter((p) => p && p.overseas).length;
-      const nextOs = currentOs - (outPlayer.overseas ? 1 : 0) + (inPlayer.overseas ? 1 : 0);
-
-      if (nextOs > 4) {
-        feedback.textContent = `Blocked: Bringing in ${inPlayer.name} (OS) for ${outPlayer.name} would put ${nextOs} overseas players on the field (max 4).`;
-        return;
-      }
-
-      state.activeSwap = { outId, inId };
-      feedback.textContent = `Applied: ${inPlayer.name} replaces ${outPlayer.name} (${nextOs}/4 overseas).`;
-      renderRuleStrip();
-      document.getElementById('exportTextPreview').value = buildFormattedText();
-    });
-
-    document.getElementById('resetSubBtn').addEventListener('click', () => {
-      state.activeSwap = null;
-      document.getElementById('swapFeedback').textContent = 'Impact swap reset.';
-      renderRuleStrip();
-      document.getElementById('exportTextPreview').value = buildFormattedText();
-    });
-
-    document.getElementById('exportPngBtn').addEventListener('click', exportAsPicture);
-    document.getElementById('modalDownloadPngBtn').addEventListener('click', exportAsPicture);
-
-    document.getElementById('openExportModalBtn').addEventListener('click', () => {
-      document.getElementById('exportTextPreview').value = buildFormattedText();
-      document.getElementById('exportModal').classList.add('open');
-    });
-
-    document.getElementById('closeExportModalBtn').addEventListener('click', () => {
-      document.getElementById('exportModal').classList.remove('open');
-    });
-
-    document.getElementById('closeStatsModalBtn').addEventListener('click', () => {
-      document.getElementById('statsModal').classList.remove('open');
-    });
-
-    document.getElementById('copyTextBtn').addEventListener('click', () => {
-      const text = buildFormattedText();
-      navigator.clipboard?.writeText(text);
-      document.getElementById('exportTextPreview').value = text;
-    });
-
-    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-      const payload = {
-        team: state.teamId,
-        captainId: state.captainId,
-        wicketkeeperId: state.wkId,
-        playingXI: state.xi.map(getPlayerById),
-        impactSubs: state.subs.map(getPlayerById).filter(Boolean),
-        activeSwap: state.activeSwap
-      };
-      downloadFile(`${state.teamId}_IPL2027_XI.json`, JSON.stringify(payload, null, 2), 'application/json');
-    });
-
-    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const rows = ['Slot,Player,Role,Overseas,Speciality,RoleBadge'];
-      state.xi.forEach((id, idx) => {
-        const p = getPlayerById(id);
-        if (!p) return;
-        const badge = [state.captainId === p.id ? 'C' : '', state.wkId === p.id ? 'WK' : '']
-          .filter(Boolean)
-          .join('/');
-        rows.push(`${idx + 1},"${p.name}",${p.role},${p.overseas ? 'Yes' : 'No'},"${p.spec}","${badge}"`);
-      });
-      downloadFile(`${state.teamId}_IPL2027_XI.csv`, rows.join('\n'), 'text/csv');
-    });
-
-    autoSelectBestXi(state.teamId);
-    renderAll();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('Service Worker registration failed:', err);
-        });
-      });
-    }
-  </script>
-</body>
-</html>
+    // Full IPL 2027 Database: [team, name, role, overseas, tag, price, spec, wk, stats?]
+    const RAW_PLAYERS = [
+      // CSK (25)
+      ['CSK','Ruturaj Gaikwad','BAT',0,'Retained','₹18 Cr','Middle-Overs Stabilizer',0,{ipl:{m:78,r:2812,avg:41.9,sr:137.4,w:0,econ:'-'},intl:{m:29,r:758,avg:34.5,sr:141.2,w:0,econ:'-'},dom:{m:94,r:3420,avg:43.1,sr:139.8,w:0,econ:'-'}}],
+      ['CSK','Sanju Samson','WK',0,'Traded','₹18 Cr','Powerplay Enforcer',1,{ipl:{m:168,r:4419,avg:30.6,sr:139.0,w:0,econ:'-'},intl:{m:42,r:812,avg:26.2,sr:148.5,w:0,econ:'-'},dom:{m:152,r:3890,avg:31.8,sr:134.6,w:0,econ:'-'}}],
+      ['CSK','Kartik Sharma','WK',0,'Retained','₹14.20 Cr','Finisher / Boundary Hitter',1,{ipl:{m:11,r:295,avg:32.8,sr:136.6,w:0,econ:'-'},intl:{m:0,r:0,avg:'-',sr:'-',w:0,econ:'-'},dom:{m:34,r:980,avg:35.0,sr:144.2,w:0,econ:'-'}}],
+      ['CSK','Shivam Dube','AR',0,'Retained','₹12 Cr','Finisher / Boundary Hitter',0,{ipl:{m:65,r:1502,avg:30.0,sr:145.2,w:7,econ:9.8},intl:{m:35,r:531,avg:29.5,sr:140.1,w:13,econ:8.9},dom:{m:118,r:2410,avg:28.4,sr:138.0,w:42,econ:8.4}}],
+      ['CSK','Noor Ahmad','BOWL',1,'Retained','₹10 Cr','Spin Choker',0,{ipl:{m:23,r:18,avg:6.0,sr:72.0,w:24,econ:7.8},intl:{m:48,r:64,avg:9.1,sr:85.0,w:62,econ:7.1},dom:{m:79,r:112,avg:10.4,sr:90.0,w:96,econ:7.3}}],
+      ['CSK','Rahul Chahar','BOWL',0,'Retained','₹5.20 Cr','Spin Choker',0,{ipl:{m:79,r:125,avg:10.4,sr:108.0,w:75,econ:7.7},intl:{m:7,r:8,avg:'-',sr:'-',w:7,econ:7.5},dom:{m:104,r:240,avg:13.3,sr:112.0,w:119,econ:7.4}}],
+      ['CSK','Samant Jakhar','AR',0,'Auction','₹5.20 Cr','Seam All-Rounder',0],
+      ['CSK','Anshul Kamboj','AR',0,'Retained','₹3.40 Cr','Seam All-Rounder',0],
+      ['CSK','Avesh Khan','BOWL',0,'Auction','₹3.20 Cr','Death-Over Specialist',0,{ipl:{m:75,r:42,avg:7.0,sr:84.0,w:91,econ:8.7},intl:{m:25,r:19,avg:6.3,sr:79.0,w:27,econ:8.9},dom:{m:112,r:145,avg:11.2,sr:96.0,w:148,econ:8.1}}],
+      ['CSK','Tushar Deshpande','BOWL',0,'Auction','₹3.20 Cr','Death-Over Specialist',0],
+      ['CSK','Dewald Brevis','BAT',1,'Retained','₹2.20 Cr','Hyper-Aggressive Opener',0],
+      ['CSK','Gurjapneet Singh','BOWL',0,'Retained','₹2.20 Cr','Powerplay Enforcer',0],
+      ['CSK','Nathan Smith','AR',1,'Auction','₹2 Cr','Seam All-Rounder',0],
+      ['CSK','Akeal Hosein','BOWL',1,'Retained','₹2 Cr','Spin Choker',0],
+      ['CSK','Jamie Overton','AR',1,'Retained','₹1.50 Cr','Seam All-Rounder',0],
+      ['CSK','Jack Edwards','AR',1,'Traded','₹1 Cr','Seam All-Rounder',0],
+      ['CSK','Sarfaraz Khan','BAT',0,'Retained','₹75 L','Middle-Overs Stabilizer',0],
+      ['CSK','Mukesh Choudhary','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
+      ['CSK','Nitish Rana','BAT',0,'Auction','₹50 L','Middle-Overs Stabilizer',0],
+      ['CSK','Ayush Mhatre','BAT',0,'Retained','₹30 L','Hyper-Aggressive Opener',0],
+      ['CSK','Urvil Patel','WK',0,'Retained','₹30 L','Hyper-Aggressive Opener',1],
+      ['CSK','Shreyas Gopal','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
+      ['CSK','Ramakrishna Ghosh','AR',0,'Retained','₹30 L','Seam All-Rounder',0],
+      ['CSK','Prashant Veer','AR',0,'Auction','₹30 L','Spin All-Rounder',0],
+      ['CSK','Daksh Kamra','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
+
+      // MI (24)
+      ['MI','Rohit Sharma','BAT',0,'Retained','₹16.30 Cr','Powerplay Enforcer',0,{ipl:{m:257,r:6628,avg:29.7,sr:131.1,w:15,econ:7.9},intl:{m:468,r:19700,avg:43.2,sr:102.4,w:24,econ:6.4},dom:{m:185,r:5120,avg:33.4,sr:133.0,w:18,econ:7.6}}],
+      ['MI','Suryakumar Yadav','BAT',0,'Retained','₹16.35 Cr','Middle-Overs Stabilizer',0,{ipl:{m:150,r:3594,avg:32.4,sr:145.3,w:0,econ:'-'},intl:{m:118,r:3180,avg:38.8,sr:167.2,w:0,econ:'-'},dom:{m:174,r:4680,avg:35.1,sr:148.6,w:2,econ:8.5}}],
+      ['MI','Jasprit Bumrah','BOWL',0,'Retained','₹18 Cr','Death-Over Specialist',0,{ipl:{m:133,r:69,avg:7.7,sr:75.0,w:165,econ:7.3},intl:{m:214,r:198,avg:8.2,sr:78.0,w:442,econ:4.9},dom:{m:92,r:105,avg:9.5,sr:82.0,w:128,econ:6.8}}],
+      ['MI','Matheesha Pathirana','BOWL',1,'Auction','₹28 Cr','Death-Over Specialist',0,{ipl:{m:20,r:6,avg:'-',sr:'-',w:34,econ:8.0},intl:{m:35,r:24,avg:6.0,sr:74.0,w:51,econ:8.3},dom:{m:68,r:52,avg:7.4,sr:79.0,w:95,econ:7.9}}],
+      ['MI','Arshdeep Singh','BOWL',0,'Traded','₹18 Cr','Death-Over Specialist',0,{ipl:{m:66,r:44,avg:8.8,sr:88.0,w:76,econ:8.9},intl:{m:78,r:39,avg:7.8,sr:82.0,w:112,econ:8.2},dom:{m:108,r:122,avg:10.1,sr:90.0,w:145,econ:7.8}}],
+      ['MI','Tilak Varma','BAT',0,'Retained','₹8 Cr','Middle-Overs Stabilizer',0,{ipl:{m:38,r:1156,avg:37.3,sr:144.6,w:0,econ:'-'},intl:{m:28,r:742,avg:43.6,sr:155.1,w:0,econ:'-'},dom:{m:76,r:2340,avg:39.0,sr:142.8,w:8,econ:7.6}}],
+      ['MI','Will Jacks','AR',1,'Retained','₹5.25 Cr','Hyper-Aggressive Opener',0],
+      ['MI','Naman Dhir','AR',0,'Retained','₹5.25 Cr','Finisher / Boundary Hitter',0],
+      ['MI','Ryan Rickelton','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
+      ['MI','Quinton de Kock','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
+      ['MI','Mitchell Santner','AR',1,'Retained','₹2 Cr','Spin All-Rounder',0],
+      ['MI','Shardul Thakur','AR',0,'Retained','₹2 Cr','Seam All-Rounder',0],
+      ['MI','Corbin Bosch','AR',1,'Retained','₹75 L','Seam All-Rounder',0],
+      ['MI','Sherfane Rutherford','BAT',1,'Retained','₹2.60 Cr','Finisher / Boundary Hitter',0],
+      ['MI','Raj Angad Bawa','AR',0,'Retained','₹30 L','Seam All-Rounder',0],
+      ['MI','Ashwani Kumar','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
+      ['MI','Raghu Sharma','BOWL',0,'Retained','₹30 L','Spin Choker',0],
+      ['MI','Jhathavedh Subramanyan','BOWL',0,'Auction','₹30 L','Spin Choker',0],
+      ['MI','Rahul Kumar','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
+      ['MI','Divyansh Joshi','AR',0,'Auction','₹30 L','Seam All-Rounder',0],
+      ['MI','Krish Bhagat','AR',0,'Auction','₹30 L','Seam All-Rounder',0],
+      ['MI','SDNV Prasad','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
+      ['MI','Kartik Yadav','BOWL',0,'Auction','₹30 L','Death-Over Specialist',0],
+      ['MI','Navpreet Singh','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
+
+      // RCB (25)
+      ['RCB','Virat Kohli','BAT',0,'Retained','₹21 Cr','Middle-Overs Stabilizer',0,{ipl:{m:252,r:8004,avg:38.7,sr:131.9,w:4,econ:8.8},intl:{m:543,r:27134,avg:52.8,sr:94.2,w:9,econ:6.2},dom:{m:168,r:5690,avg:41.2,sr:135.4,w:6,econ:7.9}}],
+      ['RCB','Rajat Patidar','BAT',0,'Retained','₹11 Cr','Middle-Overs Stabilizer',0],
+      ['RCB','Josh Hazlewood','BOWL',1,'Retained','₹12.50 Cr','Powerplay Enforcer',0],
+      ['RCB','Phil Salt','WK',1,'Retained','₹11.50 Cr','Hyper-Aggressive Opener',1],
+      ['RCB','Jitesh Sharma','WK',0,'Retained','₹11 Cr','Finisher / Boundary Hitter',1],
+      ['RCB','Bhuvneshwar Kumar','BOWL',0,'Retained','₹10.75 Cr','Powerplay Enforcer',0],
+      ['RCB','Venkatesh Iyer','AR',0,'Retained','₹7 Cr','Seam All-Rounder',0],
+      ['RCB','Krunal Pandya','AR',0,'Retained','₹5.75 Cr','Spin All-Rounder',0],
+      ['RCB','Rasikh Dar','BOWL',0,'Retained','₹6 Cr','Death-Over Specialist',0],
+      ['RCB','Yash Dayal','BOWL',0,'Retained','₹5 Cr','Powerplay Enforcer',0],
+      ['RCB','Tim David','BAT',1,'Retained','₹3 Cr','Finisher / Boundary Hitter',0],
+      ['RCB','Suyash Sharma','BOWL',0,'Retained','₹2.60 Cr','Spin Choker',0],
+      ['RCB','Devdutt Padikkal','BAT',0,'Retained','₹2 Cr','Middle-Overs Stabilizer',0],
+      ['RCB','Jacob Duffy','BOWL',1,'Retained','₹2 Cr','Powerplay Enforcer',0],
+      ['RCB','Nuwan Thushara','BOWL',1,'Retained','₹1.60 Cr','Death-Over Specialist',0],
+      ['RCB','Romario Shepherd','AR',1,'Retained','₹1.50 Cr','Seam All-Rounder',0],
+      ['RCB','Jordan Cox','WK',1,'Retained','₹1.25 Cr','Middle-Overs Stabilizer',1],
+      ['RCB','Tom Curran','AR',1,'Auction','₹2 Cr','Death-Over Specialist',0],
+      ['RCB','Shahrukh Khan','BAT',0,'Auction','₹1.60 Cr','Finisher / Boundary Hitter',0],
+      ['RCB','Abhinandan Singh','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
+      ['RCB','Vicky Ostwal','BOWL',0,'Retained','₹30 L','Spin Choker',0],
+      ['RCB','Kanishk Chouhan','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
+      ['RCB','Manvanth Kumar','AR',0,'Auction','₹30 L','Seam All-Rounder',0],
+      ['RCB','Badal Rawat','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
+      ['RCB','Pratyush Kumar','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
+
+      // KKR (25)
+      ['KKR','Cameron Green','AR',1,'Retained','₹25.20 Cr','Seam All-Rounder',0],
+      ['KKR','Ben Stokes','AR',1,'Auction','₹14 Cr','Middle-Overs Stabilizer',0],
+      ['KKR','Rinku Singh','BAT',0,'Retained','₹13 Cr','Finisher / Boundary Hitter',0],
+      ['KKR','Varun Chakaravarthy','BOWL',0,'Retained','₹12 Cr','Spin Choker',0],
+      ['KKR','Sunil Narine','AR',1,'Retained','₹12 Cr','Spin All-Rounder',0],
+      ['KKR','Dan Lawrence','AR',1,'Auction','₹9 Cr','Middle-Overs Stabilizer',0],
+      ['KKR','Nehal Wadhera','BAT',0,'Auction','₹6 Cr','Middle-Overs Stabilizer',0],
+      ['KKR','Harshit Rana','BOWL',0,'Retained','₹4 Cr','Death-Over Specialist',0],
+      ['KKR','Ramandeep Singh','AR',0,'Retained','₹4 Cr','Finisher / Boundary Hitter',0],
+      ['KKR','Angkrish Raghuvanshi','BAT',0,'Retained','₹3 Cr','Powerplay Enforcer',0],
+      ['KKR','Finn Allen','WK',1,'Retained','₹2 Cr','Hyper-Aggressive Opener',1],
+      ['KKR','Vaibhav Arora','BOWL',0,'Retained','₹1.80 Cr','Powerplay Enforcer',0],
+      ['KKR','Rovman Powell','BAT',1,'Retained','₹1.50 Cr','Finisher / Boundary Hitter',0],
+      ['KKR','Tim Seifert','WK',1,'Retained','₹1.50 Cr','Hyper-Aggressive Opener',1],
+      ['KKR','Manish Pandey','BAT',0,'Retained','₹75 L','Middle-Overs Stabilizer',0],
+      ['KKR','Rahul Tripathi','BAT',0,'Auction','₹75 L','Powerplay Enforcer',0],
+      ['KKR','Shamar Joseph','BOWL',1,'Auction','₹75 L','Powerplay Enforcer',0],
+      ['KKR','Anukul Roy','AR',0,'Retained','₹40 L','Spin All-Rounder',0],
+      ['KKR','Kartik Tyagi','BOWL',0,'Retained','₹30 L','Death-Over Specialist',0],
+      ['KKR','Prashant Solanki','BOWL',0,'Retained','₹30 L','Spin Choker',0],
+      ['KKR','Sarthak Ranjan','BAT',0,'Retained','₹30 L','Middle-Overs Stabilizer',0],
+      ['KKR','Saurabh Dubey','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
+      ['KKR','Onkar Tarmale','BOWL',0,'Auction','₹30 L','Death-Over Specialist',0],
+      ['KKR','Yudhvir Singh Charak','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
+      ['KKR','Sairaj Patil','AR',0,'Auction','₹30 L','Seam All-Rounder',0],
+
+      // SRH (25)
+      ['SRH','Heinrich Klaasen','WK',1,'Retained','₹23 Cr','Finisher / Boundary Hitter',1],
+      ['SRH','Pat Cummins','BOWL',1,'Retained','₹18 Cr','Powerplay Enforcer',0],
+      ['SRH','Bailapudi Yeswanth','BOWL',0,'Auction','₹15.25 Cr','Death-Over Specialist',0],
+      ['SRH','Abhishek Sharma','AR',0,'Retained','₹14 Cr','Hyper-Aggressive Opener',0],
+      ['SRH','Ishan Kishan','WK',0,'Retained','₹11.25 Cr
