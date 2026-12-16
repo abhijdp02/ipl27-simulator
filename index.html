@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IPL 2027 Playing XI &amp; Impact Sub Simulator</title>
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Simulate IPL 2027 Playing XIs, Impact Player swaps, tactical specialities, and multi-format stats across all 10 complete post-auction squads." />
+  <meta name="description" content="Simulate IPL 2027 Playing XIs, Impact Player swaps, tactical specialities, and multi-format stats across all 10 post-auction squads." />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -70,7 +70,7 @@
     <header>
       <div>
         <h1 class="brand-title">IPL 2027 Playing XI &amp; Impact Sub Simulator</h1>
-        <p class="brand-sub">Complete 248-player database • Final Dec 16, 2026 Goa Auction, Retentions &amp; Trades</p>
+        <p class="brand-sub">Refreshed Dec 16, 2026 Goa Auction Squads • Retentions, Trades &amp; Auction Buys</p>
       </div>
       <div class="toolbar">
         <select id="teamSelect" aria-label="Select Franchise"></select>
@@ -221,9 +221,9 @@
       { id: 'RR', name: 'Rajasthan Royals', color: '#ec4899' }
     ];
 
-    // Full IPL 2027 Database: [team, name, role, overseas, tag, price, spec, wk, stats?]
+    // [team, name, role, overseas, tag, price, spec, wk, stats?]
     const RAW_PLAYERS = [
-      // CSK (25)
+      // CSK
       ['CSK','Ruturaj Gaikwad','BAT',0,'Retained','₹18 Cr','Middle-Overs Stabilizer',0,{ipl:{m:78,r:2812,avg:41.9,sr:137.4,w:0,econ:'-'},intl:{m:29,r:758,avg:34.5,sr:141.2,w:0,econ:'-'},dom:{m:94,r:3420,avg:43.1,sr:139.8,w:0,econ:'-'}}],
       ['CSK','Sanju Samson','WK',0,'Traded','₹18 Cr','Powerplay Enforcer',1,{ipl:{m:168,r:4419,avg:30.6,sr:139.0,w:0,econ:'-'},intl:{m:42,r:812,avg:26.2,sr:148.5,w:0,econ:'-'},dom:{m:152,r:3890,avg:31.8,sr:134.6,w:0,econ:'-'}}],
       ['CSK','Kartik Sharma','WK',0,'Retained','₹14.20 Cr','Finisher / Boundary Hitter',1,{ipl:{m:11,r:295,avg:32.8,sr:136.6,w:0,econ:'-'},intl:{m:0,r:0,avg:'-',sr:'-',w:0,econ:'-'},dom:{m:34,r:980,avg:35.0,sr:144.2,w:0,econ:'-'}}],
@@ -241,8 +241,8 @@
       ['CSK','Jamie Overton','AR',1,'Retained','₹1.50 Cr','Seam All-Rounder',0],
       ['CSK','Jack Edwards','AR',1,'Traded','₹1 Cr','Seam All-Rounder',0],
       ['CSK','Sarfaraz Khan','BAT',0,'Retained','₹75 L','Middle-Overs Stabilizer',0],
-      ['CSK','Mukesh Choudhary','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
       ['CSK','Nitish Rana','BAT',0,'Auction','₹50 L','Middle-Overs Stabilizer',0],
+      ['CSK','Mukesh Choudhary','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
       ['CSK','Ayush Mhatre','BAT',0,'Retained','₹30 L','Hyper-Aggressive Opener',0],
       ['CSK','Urvil Patel','WK',0,'Retained','₹30 L','Hyper-Aggressive Opener',1],
       ['CSK','Shreyas Gopal','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
@@ -250,7 +250,7 @@
       ['CSK','Prashant Veer','AR',0,'Auction','₹30 L','Spin All-Rounder',0],
       ['CSK','Daksh Kamra','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
 
-      // MI (24)
+      // MI
       ['MI','Rohit Sharma','BAT',0,'Retained','₹16.30 Cr','Powerplay Enforcer',0,{ipl:{m:257,r:6628,avg:29.7,sr:131.1,w:15,econ:7.9},intl:{m:468,r:19700,avg:43.2,sr:102.4,w:24,econ:6.4},dom:{m:185,r:5120,avg:33.4,sr:133.0,w:18,econ:7.6}}],
       ['MI','Suryakumar Yadav','BAT',0,'Retained','₹16.35 Cr','Middle-Overs Stabilizer',0,{ipl:{m:150,r:3594,avg:32.4,sr:145.3,w:0,econ:'-'},intl:{m:118,r:3180,avg:38.8,sr:167.2,w:0,econ:'-'},dom:{m:174,r:4680,avg:35.1,sr:148.6,w:2,econ:8.5}}],
       ['MI','Jasprit Bumrah','BOWL',0,'Retained','₹18 Cr','Death-Over Specialist',0,{ipl:{m:133,r:69,avg:7.7,sr:75.0,w:165,econ:7.3},intl:{m:214,r:198,avg:8.2,sr:78.0,w:442,econ:4.9},dom:{m:92,r:105,avg:9.5,sr:82.0,w:128,econ:6.8}}],
@@ -259,12 +259,12 @@
       ['MI','Tilak Varma','BAT',0,'Retained','₹8 Cr','Middle-Overs Stabilizer',0,{ipl:{m:38,r:1156,avg:37.3,sr:144.6,w:0,econ:'-'},intl:{m:28,r:742,avg:43.6,sr:155.1,w:0,econ:'-'},dom:{m:76,r:2340,avg:39.0,sr:142.8,w:8,econ:7.6}}],
       ['MI','Will Jacks','AR',1,'Retained','₹5.25 Cr','Hyper-Aggressive Opener',0],
       ['MI','Naman Dhir','AR',0,'Retained','₹5.25 Cr','Finisher / Boundary Hitter',0],
-      ['MI','Ryan Rickelton','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
-      ['MI','Quinton de Kock','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
+      ['MI','Sherfane Rutherford','BAT',1,'Retained','₹2.60 Cr','Finisher / Boundary Hitter',0],
       ['MI','Mitchell Santner','AR',1,'Retained','₹2 Cr','Spin All-Rounder',0],
       ['MI','Shardul Thakur','AR',0,'Retained','₹2 Cr','Seam All-Rounder',0],
+      ['MI','Ryan Rickelton','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
+      ['MI','Quinton de Kock','WK',1,'Retained','₹1 Cr','Hyper-Aggressive Opener',1],
       ['MI','Corbin Bosch','AR',1,'Retained','₹75 L','Seam All-Rounder',0],
-      ['MI','Sherfane Rutherford','BAT',1,'Retained','₹2.60 Cr','Finisher / Boundary Hitter',0],
       ['MI','Raj Angad Bawa','AR',0,'Retained','₹30 L','Seam All-Rounder',0],
       ['MI','Ashwani Kumar','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
       ['MI','Raghu Sharma','BOWL',0,'Retained','₹30 L','Spin Choker',0],
@@ -276,26 +276,26 @@
       ['MI','Kartik Yadav','BOWL',0,'Auction','₹30 L','Death-Over Specialist',0],
       ['MI','Navpreet Singh','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
 
-      // RCB (25)
+      // RCB
       ['RCB','Virat Kohli','BAT',0,'Retained','₹21 Cr','Middle-Overs Stabilizer',0,{ipl:{m:252,r:8004,avg:38.7,sr:131.9,w:4,econ:8.8},intl:{m:543,r:27134,avg:52.8,sr:94.2,w:9,econ:6.2},dom:{m:168,r:5690,avg:41.2,sr:135.4,w:6,econ:7.9}}],
-      ['RCB','Rajat Patidar','BAT',0,'Retained','₹11 Cr','Middle-Overs Stabilizer',0],
       ['RCB','Josh Hazlewood','BOWL',1,'Retained','₹12.50 Cr','Powerplay Enforcer',0],
       ['RCB','Phil Salt','WK',1,'Retained','₹11.50 Cr','Hyper-Aggressive Opener',1],
+      ['RCB','Rajat Patidar','BAT',0,'Retained','₹11 Cr','Middle-Overs Stabilizer',0],
       ['RCB','Jitesh Sharma','WK',0,'Retained','₹11 Cr','Finisher / Boundary Hitter',1],
       ['RCB','Bhuvneshwar Kumar','BOWL',0,'Retained','₹10.75 Cr','Powerplay Enforcer',0],
       ['RCB','Venkatesh Iyer','AR',0,'Retained','₹7 Cr','Seam All-Rounder',0],
-      ['RCB','Krunal Pandya','AR',0,'Retained','₹5.75 Cr','Spin All-Rounder',0],
       ['RCB','Rasikh Dar','BOWL',0,'Retained','₹6 Cr','Death-Over Specialist',0],
+      ['RCB','Krunal Pandya','AR',0,'Retained','₹5.75 Cr','Spin All-Rounder',0],
       ['RCB','Yash Dayal','BOWL',0,'Retained','₹5 Cr','Powerplay Enforcer',0],
       ['RCB','Tim David','BAT',1,'Retained','₹3 Cr','Finisher / Boundary Hitter',0],
       ['RCB','Suyash Sharma','BOWL',0,'Retained','₹2.60 Cr','Spin Choker',0],
       ['RCB','Devdutt Padikkal','BAT',0,'Retained','₹2 Cr','Middle-Overs Stabilizer',0],
       ['RCB','Jacob Duffy','BOWL',1,'Retained','₹2 Cr','Powerplay Enforcer',0],
+      ['RCB','Tom Curran','AR',1,'Auction','₹2 Cr','Death-Over Specialist',0],
       ['RCB','Nuwan Thushara','BOWL',1,'Retained','₹1.60 Cr','Death-Over Specialist',0],
+      ['RCB','Shahrukh Khan','BAT',0,'Auction','₹1.60 Cr','Finisher / Boundary Hitter',0],
       ['RCB','Romario Shepherd','AR',1,'Retained','₹1.50 Cr','Seam All-Rounder',0],
       ['RCB','Jordan Cox','WK',1,'Retained','₹1.25 Cr','Middle-Overs Stabilizer',1],
-      ['RCB','Tom Curran','AR',1,'Auction','₹2 Cr','Death-Over Specialist',0],
-      ['RCB','Shahrukh Khan','BAT',0,'Auction','₹1.60 Cr','Finisher / Boundary Hitter',0],
       ['RCB','Abhinandan Singh','BOWL',0,'Retained','₹30 L','Powerplay Enforcer',0],
       ['RCB','Vicky Ostwal','BOWL',0,'Retained','₹30 L','Spin Choker',0],
       ['RCB','Kanishk Chouhan','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
@@ -303,7 +303,7 @@
       ['RCB','Badal Rawat','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
       ['RCB','Pratyush Kumar','BAT',0,'Auction','₹30 L','Middle-Overs Stabilizer',0],
 
-      // KKR (25)
+      // KKR
       ['KKR','Cameron Green','AR',1,'Retained','₹25.20 Cr','Seam All-Rounder',0],
       ['KKR','Ben Stokes','AR',1,'Auction','₹14 Cr','Middle-Overs Stabilizer',0],
       ['KKR','Rinku Singh','BAT',0,'Retained','₹13 Cr','Finisher / Boundary Hitter',0],
@@ -330,7 +330,7 @@
       ['KKR','Yudhvir Singh Charak','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
       ['KKR','Sairaj Patil','AR',0,'Auction','₹30 L','Seam All-Rounder',0],
 
-      // SRH (25)
+      // SRH
       ['SRH','Heinrich Klaasen','WK',1,'Retained','₹23 Cr','Finisher / Boundary Hitter',1],
       ['SRH','Pat Cummins','BOWL',1,'Retained','₹18 Cr','Powerplay Enforcer',0],
       ['SRH','Bailapudi Yeswanth','BOWL',0,'Auction','₹15.25 Cr','Death-Over Specialist',0],
@@ -340,13 +340,13 @@
       ['SRH','Nitish Kumar Reddy','AR',0,'Retained','₹6 Cr','Seam All-Rounder',0],
       ['SRH','Khaleel Ahmed','BOWL',0,'Traded','₹4.80 Cr','Powerplay Enforcer',0],
       ['SRH','Shai Hope','WK',1,'Auction','₹3.80 Cr','Middle-Overs Stabilizer',1],
-      ['SRH','Eshan Malinga','BOWL',1,'Retained','₹1.20 Cr','Death-Over Specialist',0],
       ['SRH','Ravi Singh','WK',0,'Auction','₹3.20 Cr','Finisher / Boundary Hitter',1],
       ['SRH','Abishek Porel','WK',0,'Auction','₹3 Cr','Powerplay Enforcer',1],
-      ['SRH','Brydon Carse','AR',1,'Retained','₹1 Cr','Seam All-Rounder',0],
       ['SRH','Nathan Ellis','BOWL',1,'Traded','₹2 Cr','Death-Over Specialist',0],
       ['SRH','Shimron Hetmyer','BAT',1,'Auction','₹2 Cr','Finisher / Boundary Hitter',0],
       ['SRH','Rachin Ravindra','AR',1,'Auction','₹2 Cr','Spin All-Rounder',0],
+      ['SRH','Eshan Malinga','BOWL',1,'Retained','₹1.20 Cr','Death-Over Specialist',0],
+      ['SRH','Brydon Carse','AR',1,'Retained','₹1 Cr','Seam All-Rounder',0],
       ['SRH','Aniket Verma','BAT',0,'Retained','₹30 L','Finisher / Boundary Hitter',0],
       ['SRH','Harsh Dubey','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
       ['SRH','Smaran Ravichandran','BAT',0,'Retained','₹30 L','Middle-Overs Stabilizer',0],
@@ -357,7 +357,7 @@
       ['SRH','Shivang Kumar','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
       ['SRH','Abhilash Shetty','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
 
-      // DC (25)
+      // DC
       ['DC','Sonny Baker','BOWL',1,'Auction','₹24 Cr','Death-Over Specialist',0],
       ['DC','Axar Patel','AR',0,'Retained','₹16.50 Cr','Spin All-Rounder',0],
       ['DC','Rishabh Pant','WK',0,'Traded','₹15 Cr','Middle-Overs Stabilizer',1],
@@ -384,16 +384,16 @@
       ['DC','Sahil Parakh','BAT',0,'Auction','₹30 L','Hyper-Aggressive Opener',0],
       ['DC','Vivek Shelar','BOWL',0,'Auction','₹30 L','Powerplay Enforcer',0],
 
-      // LSG (25)
+      // LSG
       ['LSG','Nicholas Pooran','WK',1,'Retained','₹21 Cr','Finisher / Boundary Hitter',1],
       ['LSG','Siddharth Joon','WK',0,'Auction','₹19.75 Cr','Middle-Overs Stabilizer',1],
       ['LSG','Kuldeep Yadav','BOWL',0,'Traded','₹13.50 Cr','Spin Choker',0],
       ['LSG','Mayank Yadav','BOWL',0,'Retained','₹11 Cr','Powerplay Enforcer',0],
       ['LSG','Uday Saharan','BAT',0,'Auction','₹6.40 Cr','Middle-Overs Stabilizer',0],
+      ['LSG','Abdul Samad','BAT',0,'Retained','₹4.20 Cr','Finisher / Boundary Hitter',0],
       ['LSG','Ayush Badoni','BAT',0,'Retained','₹4 Cr','Finisher / Boundary Hitter',0],
       ['LSG','Mohsin Khan','BOWL',0,'Retained','₹4 Cr','Death-Over Specialist',0],
       ['LSG','Deepak Chahar','BOWL',0,'Auction','₹4 Cr','Powerplay Enforcer',0],
-      ['LSG','Abdul Samad','BAT',0,'Retained','₹4.20 Cr','Finisher / Boundary Hitter',0],
       ['LSG','Josh Inglis','WK',1,'Retained','₹2.60 Cr','Middle-Overs Stabilizer',1],
       ['LSG','Sam Curran','AR',1,'Traded','₹2.40 Cr','Seam All-Rounder',0],
       ['LSG','Shahbaz Ahmed','AR',0,'Retained','₹2.40 Cr','Spin All-Rounder',0],
@@ -411,14 +411,14 @@
       ['LSG','Rohan Rana','BOWL',0,'Auction','₹30 L','Death-Over Specialist',0],
       ['LSG','Emanjot Singh Chahal','BOWL',0,'Auction','₹30 L','Spin Choker',0],
 
-      // GT (24)
+      // GT
       ['GT','Rashid Khan','BOWL',1,'Retained','₹18 Cr','Spin Choker',0],
       ['GT','Shubman Gill','BAT',0,'Retained','₹16.50 Cr','Powerplay Enforcer',0],
       ['GT','Jos Buttler','WK',1,'Retained','₹15.75 Cr','Hyper-Aggressive Opener',1],
       ['GT','Mohammed Siraj','BOWL',0,'Retained','₹12.25 Cr','Powerplay Enforcer',0],
       ['GT','Kagiso Rabada','BOWL',1,'Retained','₹10.75 Cr','Death-Over Specialist',0],
-      ['GT','Sai Sudharsan','BAT',0,'Retained','₹8.50 Cr','Middle-Overs Stabilizer',0],
       ['GT','Prasidh Krishna','BOWL',0,'Retained','₹9.50 Cr','Powerplay Enforcer',0],
+      ['GT','Sai Sudharsan','BAT',0,'Retained','₹8.50 Cr','Middle-Overs Stabilizer',0],
       ['GT','Harshal Patel','AR',0,'Traded','₹8 Cr','Death-Over Specialist',0],
       ['GT','Jason Holder','AR',1,'Retained','₹7 Cr','Seam All-Rounder',0],
       ['GT','Rahul Tewatia','AR',0,'Retained','₹4 Cr','Finisher / Boundary Hitter',0],
@@ -428,8 +428,8 @@
       ['GT','Glenn Phillips','AR',1,'Retained','₹2 Cr','Finisher / Boundary Hitter',0],
       ['GT','Tom Banton','WK',1,'Retained','₹2 Cr','Hyper-Aggressive Opener',1],
       ['GT','Mohd Arshad Khan','AR',0,'Retained','₹1.30 Cr','Seam All-Rounder',0],
-      ['GT','Kumar Kushagra','WK',0,'Retained','₹65 L','Middle-Overs Stabilizer',1],
       ['GT','Jayant Yadav','AR',0,'Retained','₹75 L','Spin All-Rounder',0],
+      ['GT','Kumar Kushagra','WK',0,'Retained','₹65 L','Middle-Overs Stabilizer',1],
       ['GT','Anuj Rawat','WK',0,'Retained','₹30 L','Hyper-Aggressive Opener',1],
       ['GT','Manav Suthar','BOWL',0,'Retained','₹30 L','Spin Choker',0],
       ['GT','Nishant Sindhu','AR',0,'Retained','₹30 L','Spin All-Rounder',0],
@@ -437,7 +437,7 @@
       ['GT','Suryansh Shedge','AR',0,'Traded','₹30 L','Finisher / Boundary Hitter',0],
       ['GT','Md Kounain Quraishi','BOWL',0,'Auction','₹30 L','Death-Over Specialist',0],
 
-      // PBKS (25)
+      // PBKS
       ['PBKS','Shreyas Iyer','BAT',0,'Retained','₹26.75 Cr','Middle-Overs Stabilizer',0],
       ['PBKS','Hardik Pandya','AR',0,'Traded','₹18 Cr','Seam All-Rounder',0],
       ['PBKS','Yuzvendra Chahal','BOWL',0,'Retained','₹18 Cr','Spin Choker',0],
@@ -449,10 +449,10 @@
       ['PBKS','Priyansh Arya','BAT',0,'Retained','₹3.80 Cr','Hyper-Aggressive Opener',0],
       ['PBKS','Akash Deep','BOWL',0,'Auction','₹3.20 Cr','Powerplay Enforcer',0],
       ['PBKS','Cooper Connolly','AR',1,'Retained','₹3 Cr','Spin All-Rounder',0],
-      ['PBKS','Harpreet Brar','AR',0,'Retained','₹1.50 Cr','Spin All-Rounder',0],
       ['PBKS','Azmatullah Omarzai','AR',1,'Retained','₹2.40 Cr','Seam All-Rounder',0],
       ['PBKS','Vyshak Vijaykumar','BOWL',0,'Retained','₹1.80 Cr','Death-Over Specialist',0],
       ['PBKS','Yash Thakur','BOWL',0,'Retained','₹1.60 Cr','Death-Over Specialist',0],
+      ['PBKS','Harpreet Brar','AR',0,'Retained','₹1.50 Cr','Spin All-Rounder',0],
       ['PBKS','Richard Gleeson','BOWL',1,'Auction','₹1.50 Cr','Death-Over Specialist',0],
       ['PBKS','Nikhil Chaudhary','AR',0,'Auction','₹1 Cr','Spin All-Rounder',0],
       ['PBKS','Tejasvi Dahiya','WK',0,'Auction','₹80 L','Finisher / Boundary Hitter',1],
@@ -464,7 +464,7 @@
       ['PBKS','Harnoor Pannu','BAT',0,'Retained','₹30 L','Middle-Overs Stabilizer',0],
       ['PBKS','Aman Khan','AR',0,'Auction','₹30 L','Finisher / Boundary Hitter',0],
 
-      // RR (25)
+      // RR
       ['RR','Yashasvi Jaiswal','BAT',0,'Retained','₹18 Cr','Hyper-Aggressive Opener',0],
       ['RR','Nahid Rana','BOWL',1,'Auction','₹15 Cr','Powerplay Enforcer',0],
       ['RR','Dhruv Jurel','WK',0,'Retained','₹14 Cr','Middle-Overs Stabilizer',1],
