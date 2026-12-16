@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipl27-xi-sim-v1';
+const CACHE_NAME = 'ipl27-xi-sim-v3';
 const APP_SHELL = [
   './',
   './index.html',
